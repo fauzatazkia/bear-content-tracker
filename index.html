@@ -1,24 +1,21 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="espresso">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Fauza Tracker">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#3E2723">
-<!-- Logo untuk Add to Home Screen (iPhone & Android) -->
-<link rel="icon" type="image/png" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
+  <!-- Logo untuk Add to Home Screen (iPhone & Android) -->
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
   <title>Fauza Tazkia — Content Tracker</title>
 
-  <!-- Google Fonts: Poppins (Title), Bebas Neue (Display), Montserrat (Body) -->
+  <!-- Fonts: Bebas Neue & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -31,21 +28,21 @@
             line: 'var(--color-line)',
             petal: 'var(--color-petal)',
             butter: 'var(--color-butter)',
-            muted: 'var(--color-muted)',
+            muted: 'var(--color-muted)'
           },
           fontFamily: {
-            title: ['"Poppins"', 'sans-serif'],
             display: ['"Bebas Neue"', 'sans-serif'],
-            sans: ['"Montserrat"', 'sans-serif'],
+            sans: ['"Montserrat"', 'sans-serif']
           }
         }
       }
     };
   </script>
 
-  <!-- html2pdf.js for Rate Card & Invoice PDF export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
 
+  <!-- Custom Theme & Utility Styles -->
   <style>
     :root, [data-theme="espresso"] {
       --color-ink: #3E2723;
@@ -56,16 +53,16 @@
       --color-butter: #FFF3E0;
       --color-muted: #7C665E;
     }
-    [data-theme="matcha"] {
+    [data-theme="sage"] {
       --color-ink: #27382A;
-      --color-canvas: #F4F7F0;
+      --color-canvas: #F3F6F1;
       --color-surface: #FFFFFF;
       --color-line: #D4DEC9;
       --color-petal: #C9DEB8;
       --color-butter: #EDF5E4;
       --color-muted: #5C6E5F;
     }
-    [data-theme="blueberry"] {
+    [data-theme="ocean"] {
       --color-ink: #1F2D4A;
       --color-canvas: #F1F5FB;
       --color-surface: #FFFFFF;
@@ -85,9 +82,15 @@
     }
 
     body {
-      background-color: var(--color-canvas);
+      background-color: #E8E1D5;
       color: var(--color-ink);
       font-family: 'Montserrat', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      background-color: var(--color-canvas);
+      min-height: 100vh;
     }
 
     .font-display {
@@ -95,125 +98,70 @@
       letter-spacing: 0.04em;
     }
 
-    .font-title {
-      font-family: 'Poppins', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
     .row-done {
-      opacity: 0.65;
-      background-color: rgba(255, 255, 255, 0.45);
+      opacity: 0.72;
+      background-color: rgba(255, 255, 255, 0.5);
     }
 
-    /* Mascot Floating & Pop Animations */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
-    }
-    @keyframes popSquish {
-      0% { transform: scale(1, 1); }
-      30% { transform: scale(1.2, 0.82); }
-      60% { transform: scale(0.92, 1.12); }
-      100% { transform: scale(1, 1); }
-    }
-    .mascot-float {
-      animation: floatSlow 3.4s ease-in-out infinite;
-    }
-    .mascot-pop {
-      animation: popSquish 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* Rate Card Striped Border */
     .rc-stripes {
-      height: 18px;
+      height: 14px;
       background: repeating-linear-gradient(
         90deg,
         var(--color-ink) 0px,
-        var(--color-ink) 18px,
-        var(--color-canvas) 18px,
-        var(--color-canvas) 36px
+        var(--color-ink) 16px,
+        var(--color-canvas) 16px,
+        var(--color-canvas) 32px
       );
     }
   </style>
 </head>
-<body class="min-h-screen pb-28 antialiased">
+<body class="antialiased">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg transition"></div>
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg pointer-events-none"></div>
 
-  <!-- Main Container -->
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+  <!-- Mobile-First Centered Container -->
+  <div class="app-shell max-w-[430px] mx-auto px-4 pt-4 pb-28 shadow-xl relative">
 
-    <!-- Top Navigation Bar -->
-    <nav class="flex items-center justify-between gap-3 py-2.5 px-3.5 rounded-2xl bg-surface/90 backdrop-blur border border-line shadow-sm mb-5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-ink text-petal flex items-center justify-center font-display text-lg shrink-0">FT</div>
-        <span class="text-xs font-bold tracking-wider uppercase text-muted truncate">Content Tracker</span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <select id="monthSelect" aria-label="Pilih Bulan" class="h-8 px-2.5 rounded-lg bg-canvas border border-line text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-ink cursor-pointer"></select>
-        <button id="btnExportCsv" type="button" class="hidden sm:inline-flex items-center h-8 px-3 rounded-lg bg-surface hover:bg-canvas border border-line text-xs font-semibold text-ink transition">
-          Export CSV
-        </button>
-      </div>
-    </nav>
-
-    <!-- Header: Editable Title + Interactive Mascot + Controls -->
-    <header class="mb-6">
-      <div class="flex items-center justify-between gap-4 mb-4">
-        <div class="min-w-0">
-          <h1 id="appTitle" contenteditable="true" spellcheck="false" title="Klik untuk ubah judul" class="font-title font-extrabold text-3xl sm:text-5xl text-ink leading-tight outline-none focus:underline decoration-petal cursor-text">Fauza Tazkia</h1>
-          <p id="appSubtitle" contenteditable="true" spellcheck="false" class="text-xs sm:text-sm text-muted font-medium mt-1 outline-none">Beauty &amp; Lifestyle Content Creator</p>
+    <!-- Top Header & Controls -->
+    <header class="mb-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="headerAvatarWrap" class="w-10 h-10 rounded-full bg-ink text-petal flex items-center justify-center font-display text-xl shrink-0 overflow-hidden shadow-sm">
+            <img id="headerAvatarImg" src="" alt="FT" class="hidden w-full h-full object-cover">
+            <span id="headerAvatarText">FT</span>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerCreatorName" class="font-bold text-base text-ink leading-tight truncate">Fauza Tazkia</h1>
+            <p id="headerTagline" class="text-[11px] text-muted font-medium truncate">Beauty &amp; Lifestyle Creator</p>
+          </div>
         </div>
+        <select id="monthSelect" aria-label="Pilih Bulan" class="h-8 px-2.5 rounded-full bg-surface border border-line text-[11px] font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-ink cursor-pointer shrink-0"></select>
+      </div>
 
-        <!-- Interactive Mascot -->
-        <div class="relative shrink-0">
-          <button type="button" id="btnMascotInteractive" title="Pencet aku!" class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center mascot-float cursor-pointer focus:outline-none bg-transparent border-0">
-            <img id="mascotCustomImg" src="" alt="Mascot" class="hidden w-full h-full object-contain scale-110" style="mix-blend-mode: multiply;">
-            <svg id="mascotDefaultSvg" viewBox="0 0 120 120" class="w-full h-full">
-              <circle cx="34" cy="34" r="16" fill="var(--color-ink)"/>
-              <circle cx="86" cy="34" r="16" fill="var(--color-ink)"/>
-              <circle cx="34" cy="34" r="9" fill="var(--color-petal)"/>
-              <circle cx="86" cy="34" r="9" fill="var(--color-petal)"/>
-              <circle cx="60" cy="64" r="38" fill="var(--color-petal)" stroke="var(--color-ink)" stroke-width="4"/>
-              <circle cx="46" cy="59" r="4.5" fill="var(--color-ink)"/>
-              <circle cx="74" cy="59" r="4.5" fill="var(--color-ink)"/>
-              <ellipse cx="38" cy="70" rx="6" ry="3.5" fill="#E89CB4" opacity="0.7"/>
-              <ellipse cx="82" cy="70" rx="6" ry="3.5" fill="#E89CB4" opacity="0.7"/>
-              <ellipse cx="60" cy="73" rx="11" ry="8" fill="var(--color-canvas)"/>
-              <circle cx="60" cy="70" r="3.5" fill="var(--color-ink)"/>
-              <path d="M98 20 L101 27 L108 30 L101 33 L98 40 L95 33 L88 30 L95 27 Z" fill="var(--color-ink)"/>
-            </svg>
+      <!-- Controls Row: Profile, 4-Dot Theme Switcher, Rate Card -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnOpenProfile" class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-surface hover:bg-petal/30 border border-line text-[11px] font-semibold text-ink transition">
+            <span>Profil</span>
           </button>
-          <input type="file" id="mascotFileInput" accept="image/*" class="hidden">
-          <button type="button" id="btnUploadMascot" title="Ganti gambar maskot" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-surface border border-line shadow flex items-center justify-center text-ink hover:bg-canvas transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          </button>
-        </div>
-      </div>
 
-      <!-- Profile + Theme Switcher + Filter Pills Row -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="btnOpenProfileModal" title="Buka Profil" class="inline-flex items-center gap-1.5 h-8 pl-1 pr-2.5 rounded-full bg-surface hover:bg-canvas border border-line text-xs font-semibold text-ink transition">
-          <span id="navProfileAvatarWrap" class="w-6 h-6 rounded-full bg-ink text-petal flex items-center justify-center text-[10px] font-bold overflow-hidden shrink-0">
-            <img id="navProfileAvatarImg" src="" alt="Foto Profil" class="hidden w-full h-full object-cover">
-            <span id="navProfileAvatarInitial">FT</span>
-          </span>
-          <span>Profil</span>
-        </button>
-
-        <div class="flex items-center gap-1.5 bg-surface border border-line rounded-full px-2.5 h-8" title="Ubah Tema Warna">
-          <button type="button" data-theme-pick="espresso" title="Espresso Petal" class="theme-dot w-4 h-4 rounded-full bg-[#3E2723] ring-2 ring-[#F4C9D6] ring-offset-1 transition hover:scale-110"></button>
-          <button type="button" data-theme-pick="matcha" title="Matcha Cream" class="theme-dot w-4 h-4 rounded-full bg-[#4F6F52] transition hover:scale-110"></button>
-          <button type="button" data-theme-pick="blueberry" title="Blueberry Milk" class="theme-dot w-4 h-4 rounded-full bg-[#3B5998] transition hover:scale-110"></button>
-          <button type="button" data-theme-pick="lavender" title="Lavender Oat" class="theme-dot w-4 h-4 rounded-full bg-[#6B4E8A] transition hover:scale-110"></button>
+          <div class="flex items-center gap-1.5 bg-surface border border-line rounded-full px-2.5 h-8" title="Ganti Tema">
+            <button type="button" data-theme-pick="espresso" class="theme-dot w-3.5 h-3.5 rounded-full bg-[#3E2723] ring-2 ring-[#F4C9D6] ring-offset-1 transition"></button>
+            <button type="button" data-theme-pick="sage" class="theme-dot w-3.5 h-3.5 rounded-full bg-[#4F6F52] transition"></button>
+            <button type="button" data-theme-pick="ocean" class="theme-dot w-3.5 h-3.5 rounded-full bg-[#3B5998] transition"></button>
+            <button type="button" data-theme-pick="lavender" class="theme-dot w-3.5 h-3.5 rounded-full bg-[#6B4E8A] transition"></button>
+          </div>
         </div>
 
-        <button type="button" id="btnOpenRateCardNav" class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-petal/60 hover:bg-petal border border-line text-xs font-bold text-ink transition">
+        <button type="button" id="btnOpenRateCardTop" class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-petal/70 hover:bg-petal border border-line text-[11px] font-bold text-ink transition">
           Rate Card
         </button>
+      </div>
 
-        <div id="periodTabs" class="inline-flex items-center bg-surface border border-line rounded-full p-0.5 text-xs font-semibold ml-auto">
+      <!-- Filter Pills -->
+      <div class="flex justify-end">
+        <div id="periodTabs" class="inline-flex items-center bg-surface border border-line rounded-full p-0.5 text-[11px] font-semibold">
           <button type="button" data-filter="All" class="period-pill px-3 py-1 rounded-full bg-ink text-white transition">Semua</button>
           <button type="button" data-filter="Incomplete" class="period-pill px-3 py-1 rounded-full text-muted hover:text-ink transition">Aktif</button>
           <button type="button" data-filter="Done" class="period-pill px-3 py-1 rounded-full text-muted hover:text-ink transition">Selesai</button>
@@ -221,200 +169,195 @@
       </div>
     </header>
 
-    <!-- Overview KPI Section -->
-    <section aria-label="Ringkasan" class="mb-7">
-      <div class="flex items-baseline justify-between mb-3">
-        <h2 class="font-display font-bold text-2xl text-ink">Overview</h2>
-        <span id="dashboardMonthLabel" class="text-xs font-semibold text-muted"></span>
+    <!-- VIEW: HOME & OVERVIEW -->
+    <section id="overviewSection" class="mb-6">
+      <div class="flex items-baseline justify-between mb-2">
+        <h2 class="font-display text-2xl text-ink leading-none">OVERVIEW</h2>
+        <span id="dashboardMonthLabel" class="text-[11px] font-semibold text-muted">Desember 2026</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
-        <!-- Paid This Month (Deep Espresso Bear Card) -->
-        <div class="relative col-span-2 mt-3">
-          <div class="absolute -top-3 left-5 w-7 h-5 rounded-t-full bg-ink border-2 border-ink flex items-end justify-center overflow-hidden">
-            <div class="w-3.5 h-2.5 rounded-t-full bg-petal"></div>
-          </div>
-          <div class="absolute -top-3 right-5 w-7 h-5 rounded-t-full bg-ink border-2 border-ink flex items-end justify-center overflow-hidden">
-            <div class="w-3.5 h-2.5 rounded-t-full bg-petal"></div>
-          </div>
-          <div class="relative bg-ink text-canvas rounded-2xl p-4 sm:p-5 shadow-md overflow-hidden">
-            <div class="flex items-start justify-between">
-              <div class="text-xs font-semibold text-petal uppercase tracking-wider">Paid This Month</div>
-              <div class="flex items-center gap-2 text-petal text-sm">
-                <span>♥</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              </div>
-            </div>
-            <div id="kpiPaidMoney" class="font-display text-4xl sm:text-5xl text-white tabular-nums mt-1">Rp 0</div>
-            <!-- Mini decorative bar chart -->
-            <div class="flex items-end gap-1.5 h-7 mt-3 mb-2">
-              <span class="w-2 h-2.5 rounded-full bg-petal/40"></span>
-              <span class="w-2 h-4 rounded-full bg-petal/70"></span>
-              <span class="w-2 h-6 rounded-full bg-petal"></span>
-              <span class="w-2 h-3.5 rounded-full bg-petal/60"></span>
-              <span class="w-2 h-2 rounded-full bg-petal/35"></span>
-              <span class="w-2 h-5 rounded-full bg-petal/90"></span>
-            </div>
-            <!-- Subtle Bear Face Silhouette -->
-            <svg viewBox="0 0 80 50" class="absolute bottom-2 right-3 w-20 h-14 opacity-15 pointer-events-none">
-              <circle cx="25" cy="18" r="6" fill="var(--color-petal)"/>
-              <circle cx="55" cy="18" r="6" fill="var(--color-petal)"/>
-              <ellipse cx="40" cy="30" rx="16" ry="12" fill="var(--color-petal)"/>
-              <circle cx="40" cy="26" r="5" fill="var(--color-ink)"/>
-            </svg>
-            <div class="flex items-center justify-between pt-2.5 border-t border-white/15 text-[11px] text-petal/90">
-              <span>Status lunas</span>
-              <span id="kpiPaidCountLabel" class="font-semibold text-white">0 lunas</span>
-            </div>
-          </div>
+      <!-- Dark Bear-Ear Card: Paid This Month -->
+      <div class="relative mt-3 mb-3">
+        <!-- Cute Bear Ears -->
+        <div class="absolute -top-2.5 left-5 w-7 h-5 rounded-t-full bg-ink border-2 border-ink flex items-end justify-center overflow-hidden">
+          <div class="w-3.5 h-2.5 rounded-t-full bg-petal"></div>
+        </div>
+        <div class="absolute -top-2.5 right-5 w-7 h-5 rounded-t-full bg-ink border-2 border-ink flex items-end justify-center overflow-hidden">
+          <div class="w-3.5 h-2.5 rounded-t-full bg-petal"></div>
         </div>
 
-        <!-- Total Collabs -->
-        <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs font-semibold text-muted">
-            <span>Total Collabs</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="relative bg-ink text-white rounded-2xl p-4 shadow-md overflow-hidden">
+          <div class="flex items-start justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-petal">Paid This Month</span>
+            <div class="flex items-center gap-1.5 text-petal text-xs">
+              <span>♥</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </div>
           </div>
-          <div id="kpiTotalCollabs" class="font-display text-4xl text-ink tabular-nums my-2">0</div>
-          <div class="flex items-center justify-between pt-2 border-t border-line text-[11px] text-muted">
-            <span>Aktif / Belum beres</span>
+
+          <div id="kpiPaidMoney" class="font-display text-4xl text-white tabular-nums mt-1">Rp 0</div>
+
+          <!-- Mini Decorative Bar Chart -->
+          <div class="flex items-end gap-1.5 h-6 mt-2.5 mb-2">
+            <span class="w-2 h-2 rounded-full bg-petal/40"></span>
+            <span class="w-2 h-3.5 rounded-full bg-petal/70"></span>
+            <span class="w-2 h-6 rounded-full bg-petal"></span>
+            <span class="w-2 h-3 rounded-full bg-petal/60"></span>
+            <span class="w-2 h-2 rounded-full bg-petal/40"></span>
+            <span class="w-2 h-5 rounded-full bg-petal/90"></span>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-white/15 text-[11px] text-petal/90">
+            <span>Status lunas</span>
+            <span id="kpiPaidCountLabel" class="font-bold text-white">0 lunas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 Strictly Aligned Equal-Height KPI Grid -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm flex flex-col justify-between h-full">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
+            <span>Total Collabs</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          </div>
+          <div id="kpiTotalCollabs" class="font-display text-4xl text-ink tabular-nums my-1.5">0</div>
+          <div class="flex items-center justify-between pt-1.5 border-t border-line text-[10px] text-muted">
+            <span>Aktif</span>
             <span id="kpiActiveCount" class="font-bold text-ink">0</span>
           </div>
         </div>
 
-        <!-- Total Posted -->
-        <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs font-semibold text-muted">
+        <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm flex flex-col justify-between h-full">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
             <span>Total Posted</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 10"></polyline></svg>
           </div>
-          <div class="my-2 flex items-baseline gap-1.5">
+          <div class="my-1.5 flex items-baseline gap-1">
             <span id="kpiTotalPosted" class="font-display text-4xl text-ink tabular-nums">0</span>
-            <span id="kpiTotalSowLabel" class="text-xs text-muted font-semibold">of 0</span>
+            <span id="kpiTotalSowLabel" class="text-[11px] text-muted font-semibold">of 0</span>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-line text-[11px] text-muted">
+          <div class="flex items-center justify-between pt-1.5 border-t border-line text-[10px] text-muted">
             <span>Sisa SOW</span>
             <span id="kpiSisaSow" class="font-bold text-ink">0 post</span>
           </div>
         </div>
 
-        <!-- Still Pending -->
-        <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs font-semibold text-muted">
+        <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm flex flex-col justify-between h-full">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
             <span>Still Pending</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </div>
-          <div id="kpiPendingMoney" class="font-display text-3xl sm:text-4xl text-ink tabular-nums my-2">Rp 0</div>
-          <div class="flex items-center justify-between pt-2 border-t border-line text-[11px] text-muted">
-            <span>Menunggu bayar</span>
+          <div id="kpiPendingMoney" class="font-display text-2xl text-ink tabular-nums my-1.5 leading-none">Rp 0</div>
+          <div class="flex items-center justify-between pt-1.5 border-t border-line text-[10px] text-muted">
+            <span>Menunggu</span>
             <span id="kpiPendingCount" class="font-bold text-ink">0</span>
           </div>
         </div>
 
-        <!-- Paid / Barter -->
-        <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs font-semibold text-muted">
+        <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm flex flex-col justify-between h-full">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
             <span>Paid / Barter</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
           </div>
-          <div class="my-2 flex items-baseline gap-1.5">
+          <div class="my-1.5 flex items-baseline gap-1">
             <span id="kpiPaidRatio" class="font-display text-4xl text-ink tabular-nums">0</span>
-            <span class="text-sm text-muted font-bold">/</span>
+            <span class="text-xs text-muted font-bold">/</span>
             <span id="kpiBarterRatio" class="font-display text-3xl text-muted tabular-nums">0</span>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-line text-[11px] text-muted">
+          <div class="flex items-center justify-between pt-1.5 border-t border-line text-[10px] text-muted">
             <span>Paid vs Barter</span>
             <span class="font-bold text-ink">ratio</span>
           </div>
         </div>
       </div>
 
-      <!-- Prioritas Post Card -->
-      <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-display font-bold text-xl text-ink">Prioritas Post</h3>
-          <span id="priorityCountLabel" class="text-xs font-semibold text-muted">0 aktif</span>
+      <!-- Prioritas Post -->
+      <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <h3 class="font-display text-xl text-ink leading-none">PRIORITAS POST</h3>
+          <span id="priorityCountLabel" class="text-[11px] font-semibold text-muted">0 aktif</span>
         </div>
         <div id="priorityList" class="divide-y divide-line text-xs"></div>
       </div>
     </section>
 
-    <!-- Daftar Kolaborasi Table (2 Columns, Mobile-Friendly) -->
-    <section id="collabTableSection" class="mb-8">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="font-display font-bold text-2xl text-ink">Daftar Kolaborasi</h2>
-        <span id="tableCountLabel" class="text-xs font-semibold text-muted">0 item</span>
+    <!-- DAFTAR KOLABORASI (2-Column Auto-Sorting Table) -->
+    <section id="collabTableSection" class="mb-6">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-display text-2xl text-ink leading-none">DAFTAR KOLABORASI</h2>
+        <span id="tableCountLabel" class="text-[11px] font-semibold text-muted">0 item</span>
       </div>
 
       <div class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-canvas/70 text-muted text-[11px] uppercase tracking-wider border-b border-line">
-              <th class="py-3 px-3.5 sm:px-5 font-bold w-[48%]">Produk</th>
-              <th class="py-3 px-3 sm:px-5 font-bold w-[52%]">Deadline, SOW &amp; Aksi</th>
+            <tr class="bg-canvas/80 text-muted text-[10px] uppercase tracking-wider border-b border-line">
+              <th class="py-2.5 px-3 font-bold w-[48%]">Produk</th>
+              <th class="py-2.5 px-3 font-bold w-[52%]">Deadline, SOW &amp; Aksi</th>
             </tr>
           </thead>
-          <tbody id="collabTableBody" class="divide-y divide-line text-sm"></tbody>
+          <tbody id="collabTableBody" class="divide-y divide-line text-xs"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Content Ideas Section -->
-    <section id="contentIdeasSection" class="mb-8">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="font-display font-bold text-2xl text-ink">Ide Konten</h2>
-        <button type="button" id="btnOpenAddIdea" class="h-8 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90 transition">+ Tambah Ide</button>
+    <!-- IDE KONTEN -->
+    <section id="contentIdeasSection" class="mb-6">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-display text-2xl text-ink leading-none">IDE KONTEN</h2>
+        <button type="button" id="btnOpenAddIdea" class="h-8 px-3 rounded-full bg-ink text-petal text-[11px] font-bold hover:opacity-90 transition">+ Tambah Ide</button>
       </div>
-      <div id="ideasGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="ideasGrid" class="space-y-3"></div>
     </section>
-
   </div>
 
-  <!-- ==================== BOTTOM BAR NAVIGATION ==================== -->
-  <nav aria-label="Navigasi Bawah" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[440px]">
+  <!-- BOTTOM FLOATING NAVIGATION BAR -->
+  <nav aria-label="Navigasi Bawah" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[406px]">
     <div class="bg-surface/95 backdrop-blur-md border border-line shadow-lg rounded-2xl px-2 py-1.5 grid grid-cols-5 items-center gap-1">
       <button type="button" data-bnav="home" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-ink bg-canvas transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>
         <span class="text-[10px] font-semibold">Home</span>
       </button>
 
       <button type="button" data-bnav="table" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-muted hover:text-ink transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
         <span class="text-[10px] font-semibold">Daftar</span>
       </button>
 
-      <button type="button" data-bnav="add" aria-label="Tambah Kerjasama" class="flex items-center justify-center w-11 h-11 mx-auto rounded-xl bg-ink text-petal hover:opacity-90 transition shadow-sm">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <button type="button" data-bnav="add" aria-label="Tambah Kerjasama" class="flex items-center justify-center w-11 h-11 mx-auto rounded-xl bg-ink text-petal hover:opacity-90 transition shadow-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       </button>
 
       <button type="button" data-bnav="invoice" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-muted hover:text-ink transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        <span class="text-[10px] font-semibold">Invoice</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        <span class="text-[10px] font-semibold">Rate Card</span>
       </button>
 
       <button type="button" data-bnav="ideas" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-muted hover:text-ink transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
         <span class="text-[10px] font-semibold">Ide</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MODAL: TAMBAH / EDIT KERJASAMA ==================== -->
-  <div id="collabModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-3 sm:p-4">
-    <div class="bg-surface border border-line rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="modalTitle" class="font-display font-bold text-2xl text-ink">Tambah Kerjasama</h3>
-        <button type="button" data-close="collabModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted">✕</button>
+  <div id="collabModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3">
+    <div class="bg-surface border border-line rounded-2xl w-full max-w-[406px] max-h-[90vh] overflow-y-auto p-4 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="collabModalTitle" class="font-display text-2xl text-ink">TAMBAH KERJASAMA</h3>
+        <button type="button" data-close="collabModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted font-bold">✕</button>
       </div>
 
-      <form id="collabForm" class="space-y-3.5 text-xs">
+      <form id="collabForm" class="space-y-3 text-xs">
         <input type="hidden" id="editId">
+
         <div>
           <label class="block font-semibold mb-1">Nama Produk / Brand</label>
-          <input type="text" id="formProductName" required class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
+          <input type="text" id="formProductName" required placeholder="Contoh: Wardah Hypercurl Mascara" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1">Tipe Kerjasama</label>
             <select id="formCollabType" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
@@ -429,11 +372,11 @@
           </div>
         </div>
 
-        <!-- Platform Utama & Mirroring (Ringkas Dropdown) -->
-        <div class="grid grid-cols-2 gap-3">
+        <!-- 2-Column Platform & Mirroring Dropdowns -->
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1">Platform</label>
-            <select id="formPlatformSelect" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
+            <select id="formPlatform" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-line">
               <option value="">— Pilih —</option>
               <option value="TikTok">TikTok</option>
               <option value="Shopee">Shopee</option>
@@ -443,8 +386,8 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">Platform Mirroring</label>
-            <select id="formMirroringSelect" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
-              <option value="">— Tidak ada —</option>
+            <select id="formMirroring" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-line">
+              <option value="">Tidak ada</option>
               <option value="TikTok">TikTok</option>
               <option value="Shopee">Shopee</option>
               <option value="Instagram">Instagram</option>
@@ -459,36 +402,58 @@
           <input type="text" id="formMirroringOther" placeholder="Tulis platform mirroring lainnya..." class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-line">
         </div>
 
-        <div id="paidFieldsWrap" class="grid grid-cols-2 gap-3">
+        <!-- Nominal Deal (Auto-lock on Barter) & Status Pembayaran -->
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1">Nominal Deal (Rp)</label>
-            <input type="number" id="formAmountDeal" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
+            <div class="relative">
+              <span id="nominalLockIcon" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </span>
+              <input type="text" id="formAmountDeal" inputmode="numeric" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink transition">
+            </div>
           </div>
           <div>
             <label class="block font-semibold mb-1">Status Pembayaran</label>
-            <select id="formPaymentStatus" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
-              <option value="pending">Pending</option>
-              <option value="paid">Lunas</option>
+            <select id="formPaymentStatus" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-line">
+              <option value="Pending">Pending</option>
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <!-- Tanggal Terima Produk & Deadline -->
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1">Tanggal Terima Produk</label>
-            <input type="date" id="formArrivedDate" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
+            <input type="date" id="formArrivedDate" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-line">
           </div>
           <div>
-            <label class="block font-semibold mb-1">Deadline *</label>
-            <input type="date" id="formDeadlineDate" required class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
+            <label class="block font-semibold mb-1">Tanggal Deadline *</label>
+            <input type="date" id="formDeadlineDate" required class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-line">
+          </div>
+        </div>
+
+        <!-- Link Report / Drive / Post -->
+        <div>
+          <label class="block font-semibold mb-1">Link Report / Drive / Post</label>
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="formReportUrl" placeholder="https://drive.google.com/..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
+            <button type="button" onclick="copyFromInput('formReportUrl', 'Link Report')" title="Copy" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-xl bg-surface border border-line hover:bg-petal/40">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+            <button type="button" id="btnOpenReportUrl" title="Buka Link" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-xl bg-surface border border-line hover:bg-petal/40">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </button>
           </div>
         </div>
 
         <!-- Dynamic Slot Link Post & Boost Code -->
-        <div class="pt-1 border-t border-line">
+        <div class="pt-2 border-t border-line">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-display font-bold text-base text-ink tracking-wide">Slot Link Post &amp; Boost Code</span>
-            <span id="slotProgressBadge" class="px-2.5 py-0.5 rounded-full bg-canvas border border-line text-[10px] font-bold text-ink">0/1 · Sisa 1</span>
+            <span class="font-display text-base text-ink">SLOT LINK POST &amp; BOOST CODE</span>
+            <span id="slotProgressBadge" class="px-2 py-0.5 rounded-full bg-canvas border border-line text-[10px] font-bold">0/1 · Sisa 1</span>
           </div>
           <div id="postSlotsContainer" class="space-y-2"></div>
         </div>
@@ -502,245 +467,137 @@
   </div>
 
   <!-- ==================== MODAL: PROFIL & BACKUP ==================== -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-3 sm:p-4">
-    <div class="bg-surface border border-line rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-2xl text-ink">Profil Creator</h3>
-        <button type="button" data-close="profileModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted">✕</button>
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3">
+    <div class="bg-surface border border-line rounded-2xl w-full max-w-[406px] max-h-[90vh] overflow-y-auto p-4 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-2xl text-ink">PROFIL CREATOR</h3>
+        <button type="button" data-close="profileModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted font-bold">✕</button>
       </div>
 
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-16 h-16 rounded-full bg-ink text-petal flex items-center justify-center font-display text-2xl overflow-hidden shrink-0">
-          <img id="profilePreviewImg" src="" alt="Foto" class="hidden w-full h-full object-cover">
-          <span id="profilePreviewInitial">FT</span>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <input type="file" id="profileAvatarInput" accept="image/*" class="hidden">
-          <button type="button" id="btnPickAvatar" class="px-3 py-1.5 rounded-lg bg-canvas border border-line text-xs font-semibold">Upload Foto</button>
-          <button type="button" id="btnRemoveAvatar" class="text-[11px] text-rose-600 font-semibold text-left">Hapus Foto</button>
-        </div>
-      </div>
-
-      <div class="space-y-3 text-xs">
+      <div class="space-y-2.5 text-xs">
         <div>
-          <label class="block font-semibold mb-1">Nama</label>
+          <label class="block font-semibold mb-1">Nama Creator</label>
           <input type="text" id="profName" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
         </div>
         <div>
-          <label class="block font-semibold mb-1">Email</label>
-          <div class="flex gap-1.5">
-            <input type="email" id="profEmail" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
-            <button type="button" onclick="copyFromInput('profEmail', 'Email')" class="px-2.5 rounded-xl border border-line bg-canvas hover:bg-petal/40 font-semibold">Copy</button>
-          </div>
+          <label class="block font-semibold mb-1">Tagline</label>
+          <input type="text" id="profTagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
         </div>
         <div>
-          <label class="block font-semibold mb-1">Alamat</label>
-          <div class="flex gap-1.5">
-            <textarea id="profAddress" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line"></textarea>
-            <button type="button" onclick="copyFromInput('profAddress', 'Alamat')" class="px-2.5 rounded-xl border border-line bg-canvas hover:bg-petal/40 font-semibold">Copy</button>
+          <label class="block font-semibold mb-1">Email</label>
+          <input type="email" id="profEmail" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold mb-1">TikTok</label>
+            <input type="text" id="profTiktok" placeholder="@username" class="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-line">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Instagram</label>
+            <input type="text" id="profInstagram" placeholder="@username" class="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-line">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Shopee</label>
+            <input type="text" id="profShopee" placeholder="nama toko" class="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-line">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Threads</label>
+            <input type="text" id="profThreads" placeholder="@username" class="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-line">
           </div>
         </div>
 
-        <!-- Social Media Links with Icons -->
-        <div class="space-y-2 pt-1">
-          <div class="font-semibold">Social Media</div>
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-canvas border border-line flex items-center justify-center shrink-0" title="TikTok">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </span>
-            <input type="text" id="profTiktok" placeholder="https://tiktok.com/@..." class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-line">
-            <button type="button" onclick="copyFromInput('profTiktok', 'TikTok')" class="px-2.5 py-1.5 rounded-xl border border-line bg-canvas font-semibold">Copy</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-canvas border border-line flex items-center justify-center shrink-0" title="Instagram">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </span>
-            <input type="text" id="profInstagram" placeholder="https://instagram.com/..." class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-line">
-            <button type="button" onclick="copyFromInput('profInstagram', 'Instagram')" class="px-2.5 py-1.5 rounded-xl border border-line bg-canvas font-semibold">Copy</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-canvas border border-line flex items-center justify-center shrink-0 font-bold text-[11px]" title="Shopee">S</span>
-            <input type="text" id="profShopee" placeholder="https://shopee.co.id/..." class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-line">
-            <button type="button" onclick="copyFromInput('profShopee', 'Shopee')" class="px-2.5 py-1.5 rounded-xl border border-line bg-canvas font-semibold">Copy</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-canvas border border-line flex items-center justify-center shrink-0 font-bold text-xs" title="Threads">@</span>
-            <input type="text" id="profThreads" placeholder="https://threads.net/@..." class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-line">
-            <button type="button" onclick="copyFromInput('profThreads', 'Threads')" class="px-2.5 py-1.5 rounded-xl border border-line bg-canvas font-semibold">Copy</button>
-          </div>
-        </div>
+        <button type="button" id="btnSaveProfile" class="w-full py-2 rounded-xl bg-ink text-petal font-semibold mt-1">Simpan Profil</button>
 
-        <div class="pt-2 flex gap-2">
-          <button type="button" id="btnSaveProfile" class="flex-1 py-2 rounded-xl bg-ink text-petal font-semibold">Simpan Profil</button>
-          <button type="button" id="btnOpenRateCardFromProf" class="flex-1 py-2 rounded-xl bg-petal text-ink font-semibold">Rate Card PDF</button>
-        </div>
-
-        <!-- Backup & Restore -->
         <div class="pt-3 border-t border-line">
-          <div class="font-bold mb-2">Backup &amp; Restore Data</div>
+          <div class="font-bold mb-2">Backup &amp; Restore JSON</div>
           <div class="flex gap-2">
-            <button type="button" id="btnBackupJson" class="flex-1 py-2 rounded-xl bg-canvas border border-line font-semibold">Download Backup (.json)</button>
+            <button type="button" id="btnBackupJson" class="flex-1 py-2 rounded-xl bg-canvas border border-line font-semibold">Download Backup</button>
             <input type="file" id="restoreFileInput" accept=".json" class="hidden">
-            <button type="button" id="btnRestoreJson" class="flex-1 py-2 rounded-xl bg-canvas border border-line font-semibold">Restore Data</button>
+            <button type="button" id="btnRestoreJson" class="flex-1 py-2 rounded-xl bg-canvas border border-line font-semibold">Restore JSON</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: RATE CARD STUDIO ==================== -->
-  <div id="rateCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4">
-    <div class="bg-surface border border-line rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-xl">
+  <!-- ==================== MODAL: IDE KONTEN (INSTANT AI) ==================== -->
+  <div id="ideaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3">
+    <div class="bg-surface border border-line rounded-2xl w-full max-w-[406px] max-h-[90vh] overflow-y-auto p-4 shadow-xl">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="font-display font-bold text-2xl text-ink">Rate Card Studio</h3>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnDownloadRateCardPdf" class="px-3.5 py-1.5 rounded-xl bg-ink text-petal text-xs font-semibold">Download PDF</button>
-          <button type="button" data-close="rateCardModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted">✕</button>
-        </div>
-      </div>
-
-      <div id="rateCardPrintArea" class="rounded-xl overflow-hidden border border-line bg-canvas text-ink">
-        <div class="rc-stripes"></div>
-        <div class="p-6 sm:p-8">
-          <div class="text-center mb-6">
-            <div class="inline-flex items-baseline gap-2">
-              <h2 contenteditable="true" id="rcHeading" class="font-title font-extrabold text-4xl sm:text-5xl text-ink outline-none">Rate Card</h2>
-              <span contenteditable="true" id="rcYear" class="px-2.5 py-0.5 rounded-full bg-butter border border-ink text-xs font-bold outline-none">2026</span>
-            </div>
-            <div contenteditable="true" id="rcCreatorName" class="font-display text-2xl text-muted tracking-widest mt-1 outline-none">FAUZA TAZKIA</div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Services -->
-            <div>
-              <h4 class="font-display font-bold text-xl mb-3 border-b border-line pb-1">Service &amp; Rate Card</h4>
-              <div id="rcServicesList" class="space-y-2 text-xs"></div>
-              <button type="button" id="btnAddRcService" class="mt-3 px-3 py-1.5 rounded-lg bg-surface border border-line text-[11px] font-semibold hover:bg-petal/40 transition">+ Tambah Layanan</button>
-            </div>
-
-            <!-- Right Panel: Signature Package & T&C -->
-            <div class="bg-butter rounded-xl p-4 border border-line space-y-4">
-              <div>
-                <h4 class="font-display font-bold text-xl mb-1">Signature Package</h4>
-                <div contenteditable="true" id="rcPackageTitle" class="font-bold text-sm outline-none">Paket 3x VT + Boost Code</div>
-                <div contenteditable="true" id="rcPackagePrice" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-ink text-petal text-xs font-bold outline-none">250k</div>
-                <ul contenteditable="true" id="rcPackageDesc" class="mt-2 space-y-1 text-[11px] list-disc list-inside text-ink/90 outline-none">
-                  <li>3x Short-form Video (TikTok / Reels / Shopee)</li>
-                  <li>Include Boost Code 30 hari</li>
-                  <li>Konsep, editing, dan caption</li>
-                </ul>
-              </div>
-
-              <div class="pt-3 border-t border-line">
-                <h4 class="font-display font-bold text-lg mb-1">Terms &amp; Conditions</h4>
-                <ul contenteditable="true" id="rcTerms" class="space-y-1 text-[11px] list-disc list-inside text-ink/90 outline-none">
-                  <li>Produksi dimulai setelah DP 50% &amp; produk diterima.</li>
-                  <li>Estimasi pengerjaan H+3 kerja setelah brief lengkap.</li>
-                  <li>Gratis 1x revisi minor (teks / potongan klip).</li>
-                  <li>Produk sampel tidak dikembalikan kecuali ada kesepakatan.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-line">
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] font-semibold text-ink">
-              <span data-rc-social="tiktok" class="rc-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line leading-none">
-                <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0 block" style="overflow:visible;" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                <span contenteditable="true" id="rcTiktok" class="outline-none leading-tight">@tazkiafauza</span>
-                <button type="button" data-rc-hide="tiktok" class="rc-hide-social ml-0.5 text-muted hover:text-rose-600 font-bold" title="Sembunyikan">✕</button>
-              </span>
-              <span data-rc-social="instagram" class="rc-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line leading-none">
-                <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0 block" style="overflow:visible;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-                <span contenteditable="true" id="rcInstagram" class="outline-none leading-tight">@tazkiafauza</span>
-                <button type="button" data-rc-hide="instagram" class="rc-hide-social ml-0.5 text-muted hover:text-rose-600 font-bold" title="Sembunyikan">✕</button>
-              </span>
-              <span data-rc-social="shopee" class="rc-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line leading-none">
-                <span class="font-extrabold text-[11px] leading-none">S</span>
-                <span contenteditable="true" id="rcShopee" class="outline-none leading-tight">rumahlemon</span>
-                <button type="button" data-rc-hide="shopee" class="rc-hide-social ml-0.5 text-muted hover:text-rose-600 font-bold" title="Sembunyikan">✕</button>
-              </span>
-              <span data-rc-social="threads" class="rc-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line leading-none">
-                <span class="font-extrabold text-xs leading-none">@</span>
-                <span contenteditable="true" id="rcThreads" class="outline-none leading-tight">@tazkiafauza</span>
-                <button type="button" data-rc-hide="threads" class="rc-hide-social ml-0.5 text-muted hover:text-rose-600 font-bold" title="Sembunyikan">✕</button>
-              </span>
-              <span data-rc-social="email" class="rc-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line leading-none">
-                <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0 block" style="overflow:visible;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span contenteditable="true" id="rcEmail" class="outline-none leading-tight">fauzatazkia15@gmail.com</span>
-                <button type="button" data-rc-hide="email" class="rc-hide-social ml-0.5 text-muted hover:text-rose-600 font-bold" title="Sembunyikan">✕</button>
-              </span>
-            </div>
-            <div class="text-center mt-2">
-              <button type="button" id="btnResetRcSocials" class="hidden text-[10px] font-semibold text-muted underline hover:text-ink">Tampilkan semua social media</button>
-            </div>
-          </div>
-        </div>
-        <div class="rc-stripes"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: IDE KONTEN ==================== -->
-  <div id="ideaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-3 sm:p-4">
-    <div class="bg-surface border border-line rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-2xl text-ink">Ide Konten</h3>
-        <button type="button" data-close="ideaModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted">✕</button>
+        <h3 class="font-display text-2xl text-ink">IDE KONTEN</h3>
+        <button type="button" data-close="ideaModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted font-bold">✕</button>
       </div>
 
       <form id="ideaForm" class="space-y-3 text-xs">
         <div>
-          <label class="block font-semibold mb-1">Produk</label>
-          <input type="text" id="ideaProduct" required placeholder="Nama produk..." class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
+          <label class="block font-semibold mb-1">Nama Produk</label>
+          <select id="ideaCollabSelect" class="w-full px-3 py-2 mb-1.5 rounded-xl bg-canvas border border-line">
+            <option value="">— Pilih dari Daftar Kerjasama —</option>
+            <option value="__manual__">Produk Baru (Ketik Manual)</option>
+          </select>
+          <input type="text" id="ideaProduct" required placeholder="Contoh: Wardah Hypercurl Mascara" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line focus:outline-none focus:ring-1 focus:ring-ink">
         </div>
+
         <div>
-          <label class="block font-semibold mb-1">Style Hook</label>
+          <label class="block font-semibold mb-1">Gaya Hook</label>
           <select id="ideaStyle" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
-            <option>Pertanyaan</option>
-            <option>Statistik / fakta mengejutkan</option>
-            <option>Negatif / pain point</option>
-            <option>Curiosity / rahasia</option>
-            <option>Storytelling / anekdot</option>
-            <option>Kontrarian / provokatif</option>
-            <option>Benefit / how-to</option>
-            <option>Urgensi / FOMO</option>
-            <option>Otoritas</option>
-            <option>Humor / komedi</option>
+            <option value="Pertanyaan (Question Hook)">1. Pertanyaan (Question Hook)</option>
+            <option value="Fakta / Statistik (Data Hook)">2. Fakta / Statistik (Data Hook)</option>
+            <option value="Negatif / Masalah (Negative &amp; Pain Hook)">3. Negatif / Masalah (Negative &amp; Pain Hook)</option>
+            <option value="Curiosity Hook">4. Curiosity Hook</option>
+            <option value="Benefit / Goals Hook">5. Benefit / Goals Hook</option>
+            <option value="Kontroversial (Contrarian Hook)">6. Kontroversial (Contrarian Hook)</option>
+            <option value="Storytelling / Drama">7. Storytelling / Drama</option>
+            <option value="FOMO &amp; Urgensi">8. FOMO &amp; Urgensi</option>
+            <option value="Komedi / Humor">9. Komedi / Humor</option>
+            <option value="Authority Hook">10. Authority Hook</option>
           </select>
         </div>
-        <button type="button" id="btnGenerateIdeaAi" class="w-full py-2 rounded-xl bg-petal text-ink border border-line font-bold hover:opacity-90 transition flex items-center justify-center gap-1.5">
-          <span>✨ Generate Ide dengan Gemini</span>
-        </button>
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="font-semibold">Judul Konten / Hook</label>
-            <button type="button" onclick="copyFromInput('ideaHook', 'Hook')" class="text-[11px] font-bold underline">Copy</button>
+
+        <!-- Optional Brief / Product Knowledge -->
+        <div class="rounded-xl bg-canvas/80 border border-line p-2.5 space-y-2">
+          <div class="font-bold text-[11px] text-ink">Brief / Product Knowledge <span class="text-muted font-normal">(Opsional)</span></div>
+          <textarea id="ideaBriefText" rows="2" placeholder="Poin brief / keunggulan produk..." class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line"></textarea>
+          <input type="url" id="ideaBriefLink" placeholder="Link brief / Drive (opsional)" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line">
+          <div class="flex items-center gap-2">
+            <input type="file" id="ideaBriefImageInput" accept="image/*" class="hidden">
+            <button type="button" id="btnPickIdeaBriefImage" class="px-2.5 py-1 rounded-lg bg-surface border border-line text-[11px] font-semibold">Upload Gambar</button>
+            <div id="ideaBriefImgWrap" class="hidden items-center gap-2">
+              <img id="ideaBriefImgPreview" src="" alt="Brief" class="w-9 h-9 rounded object-cover border border-line">
+              <button type="button" id="btnRemoveIdeaBriefImage" class="text-[10px] font-semibold text-rose-600">Hapus</button>
+            </div>
           </div>
-          <input type="text" id="ideaHook" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line">
         </div>
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="font-semibold">Voice Over</label>
-            <button type="button" onclick="copyFromInput('ideaVo', 'Voice Over')" class="text-[11px] font-bold underline">Copy</button>
+
+        <!-- Instant AI Preview Box (No API Lag) -->
+        <div class="rounded-xl bg-butter border border-line p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[11px] text-ink">✨ Preview AI Instan (~30 Detik)</span>
+            <button type="button" id="btnShuffleIdea" class="px-2 py-1 rounded-full bg-surface border border-line text-[10px] font-bold hover:bg-petal/50">Acak Variasi Hook</button>
           </div>
-          <textarea id="ideaVo" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line"></textarea>
-        </div>
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="font-semibold">Teks on Screen</label>
-            <button type="button" onclick="copyFromInput('ideaTos', 'Teks on Screen')" class="text-[11px] font-bold underline">Copy</button>
+
+          <div>
+            <div class="flex justify-between mb-0.5"><label class="font-semibold text-[11px]">Hook</label><button type="button" onclick="copyFromInput('ideaHook','Hook')" class="text-[10px] font-bold underline">Copy</button></div>
+            <input type="text" id="ideaHook" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line">
           </div>
-          <textarea id="ideaTos" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line"></textarea>
-        </div>
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="font-semibold">1 Caption &amp; 5 Hashtag</label>
-            <button type="button" onclick="copyFromInput('ideaCaption', 'Caption & Hashtag')" class="text-[11px] font-bold underline">Copy</button>
+
+          <div>
+            <div class="flex justify-between mb-0.5"><label class="font-semibold text-[11px]">Voice Over</label><button type="button" onclick="copyFromInput('ideaVo','Voice Over')" class="text-[10px] font-bold underline">Copy</button></div>
+            <textarea id="ideaVo" rows="4" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line leading-relaxed"></textarea>
           </div>
-          <textarea id="ideaCaption" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line"></textarea>
+
+          <div>
+            <div class="flex justify-between mb-0.5"><label class="font-semibold text-[11px]">Teks on Screen</label><button type="button" onclick="copyFromInput('ideaTos','Teks on Screen')" class="text-[10px] font-bold underline">Copy</button></div>
+            <textarea id="ideaTos" rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line"></textarea>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-0.5"><label class="font-semibold text-[11px]">Caption</label><button type="button" onclick="copyFromInput('ideaCaption','Caption')" class="text-[10px] font-bold underline">Copy</button></div>
+            <textarea id="ideaCaption" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-line"></textarea>
+          </div>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
+
+        <div class="flex justify-end gap-2 pt-1">
           <button type="button" data-close="ideaModal" class="px-4 py-2 rounded-xl border border-line font-semibold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-petal font-semibold">Simpan Ide</button>
         </div>
@@ -748,740 +605,833 @@
     </div>
   </div>
 
-  <!-- ==================== APP SCRIPT ==================== -->
-  <script>
-    const STORAGE_KEY = 'fauza_tracker_collabs_v2';
-    const IDEAS_KEY = 'fauza_tracker_ideas_v2';
-    const PROFILE_KEY = 'fauza_tracker_profile_v2';
-    const THEME_KEY = 'fauza_tracker_theme_v2';
-    const MASCOT_KEY = 'fauza_tracker_mascot_v2';
-    const TITLE_KEY = 'fauza_tracker_title_v2';
-    const SUBTITLE_KEY = 'fauza_tracker_subtitle_v2';
-    const RC_KEY = 'fauza_tracker_rc_v2';
+  <!-- ==================== MODAL: RATE CARD STUDIO ==================== -->
+  <div id="rateCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-3">
+    <div class="bg-surface border border-line rounded-2xl w-full max-w-[420px] max-h-[92vh] overflow-y-auto p-3 shadow-xl">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-display text-2xl text-ink">RATE CARD STUDIO</h3>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnDownloadRateCardPdf" class="px-3 py-1.5 rounded-xl bg-ink text-petal text-[11px] font-semibold">Download PDF</button>
+          <button type="button" data-close="rateCardModal" class="w-8 h-8 rounded-full hover:bg-canvas flex items-center justify-center text-muted font-bold">✕</button>
+        </div>
+      </div>
 
-    const DEFAULT_RC_SERVICES = [
-      { name: '1x VT + Boost Code', price: '50k' },
-      { name: '1x VT Mirroring IG Story', price: '75k' },
-      { name: '1x Shopee Video', price: '50k' },
-      { name: '1x Reels + IG Story', price: '65k' },
-      { name: 'Owning Content', price: '100k' }
-    ];
-
-    let collabs = loadJson(STORAGE_KEY, []);
-    let contentIdeas = loadJson(IDEAS_KEY, []);
-    let activeFilter = 'All';
-    let rcServices = loadJson(RC_KEY, DEFAULT_RC_SERVICES);
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-    function saveJson(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      if (!t) return;
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
-    }
-
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function formatRupiah(n) {
-      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-    }
-
-    window.copyText = function(text, label) {
-      const ta = document.createElement('textarea');
-      ta.value = text || '';
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast((label || 'Teks') + ' berhasil disalin!');
-      } catch (e) {
-        showToast('Gagal menyalin');
-      }
-      document.body.removeChild(ta);
-    };
-
-    window.copyFromInput = function(id, label) {
-      const el = document.getElementById(id);
-      if (!el || !el.value) { showToast('Kolom masih kosong'); return; }
-      copyText(el.value, label);
-    };
-
-    // Modals helpers
-    function openModal(id) {
-      const m = document.getElementById(id);
-      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-    }
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-    }
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-
-    // Dynamic Month Dropdown
-    function populateMonthOptions() {
-      const sel = document.getElementById('monthSelect');
-      if (!sel) return;
-      const now = new Date();
-      const months = new Set();
-      for (let i = -2; i <= 6; i++) {
-        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-        months.add(d.toISOString().slice(0, 7));
-      }
-      collabs.forEach((c) => {
-        if (c.deadlineDate) months.add(c.deadlineDate.slice(0, 7));
-      });
-      const sorted = Array.from(months).sort().reverse();
-      const currentVal = now.toISOString().slice(0, 7);
-      const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-      sel.innerHTML = sorted.map((ym) => {
-        const [y, m] = ym.split('-');
-        return `<option value="${ym}">${namaBulan[Number(m)-1]} ${y}</option>`;
-      }).join('') + '<option value="ALL">Semua Bulan</option>';
-      sel.value = sorted.includes(currentVal) ? currentVal : 'ALL';
-    }
-
-    // Theme Picker
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(THEME_KEY, theme);
-      document.querySelectorAll('.theme-dot').forEach((d) => {
-        d.classList.toggle('ring-2', d.dataset.themePick === theme);
-        d.classList.toggle('ring-offset-1', d.dataset.themePick === theme);
-        d.classList.toggle('scale-110', d.dataset.themePick === theme);
-      });
-    }
-    document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
-    });
-
-    // Editable Title & Subtitle
-    const appTitle = document.getElementById('appTitle');
-    const appSubtitle = document.getElementById('appSubtitle');
-    if (localStorage.getItem(TITLE_KEY)) appTitle.textContent = localStorage.getItem(TITLE_KEY);
-    if (localStorage.getItem(SUBTITLE_KEY)) appSubtitle.textContent = localStorage.getItem(SUBTITLE_KEY);
-    appTitle.addEventListener('blur', () => localStorage.setItem(TITLE_KEY, appTitle.textContent.trim() || 'Fauza Tazkia'));
-    appSubtitle.addEventListener('blur', () => localStorage.setItem(SUBTITLE_KEY, appSubtitle.textContent.trim()));
-
-    // Mascot Interactive Sound & Animation
-    function playPopSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.15);
-      } catch (e) {}
-    }
-    const btnMascot = document.getElementById('btnMascotInteractive');
-    btnMascot.addEventListener('click', () => {
-      playPopSound();
-      btnMascot.classList.remove('mascot-pop');
-      void btnMascot.offsetWidth;
-      btnMascot.classList.add('mascot-pop');
-    });
-    function hydrateMascot() {
-      const saved = localStorage.getItem(MASCOT_KEY);
-      const img = document.getElementById('mascotCustomImg');
-      const svg = document.getElementById('mascotDefaultSvg');
-      if (saved) {
-        img.src = saved;
-        img.classList.remove('hidden');
-        svg.classList.add('hidden');
-      }
-    }
-    document.getElementById('btnUploadMascot').addEventListener('click', () => {
-      document.getElementById('mascotFileInput').click();
-    });
-    document.getElementById('mascotFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try { localStorage.setItem(MASCOT_KEY, reader.result); } catch (err) {}
-        hydrateMascot();
-        showToast('Gambar maskot diperbarui!');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Render Dashboard & Table
-    function getFilteredCollabs() {
-      const ym = document.getElementById('monthSelect').value;
-      return collabs.filter((c) => {
-        const matchMonth = ym === 'ALL' || (c.deadlineDate && c.deadlineDate.startsWith(ym));
-        const isDone = Number(c.postedCount || 0) >= Number(c.sow || 1);
-        const matchFilter = activeFilter === 'All' || (activeFilter === 'Done' && isDone) || (activeFilter === 'Incomplete' && !isDone);
-        return matchMonth && matchFilter;
-      });
-    }
-
-    function buildPostSlots(sowCount, existingLinks, existingBoosts) {
-      const container = document.getElementById('postSlotsContainer');
-      const badge = document.getElementById('slotProgressBadge');
-      if (!container) return;
-      const count = Math.max(1, Number(sowCount || 1));
-      const links = Array.isArray(existingLinks) ? existingLinks : [];
-      const boosts = Array.isArray(existingBoosts) ? existingBoosts : [];
-
-      container.innerHTML = Array.from({ length: count }, (_, idx) => `
-        <div class="p-2.5 rounded-xl bg-canvas/70 border border-line space-y-1.5">
-          <div class="flex items-center gap-1.5">
-            <span class="w-12 text-[11px] font-bold text-ink shrink-0">Post ${idx + 1}</span>
-            <input type="text" id="slotLink_${idx}" class="slot-link-input flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface border border-line text-[11px] outline-none focus:ring-1 focus:ring-ink" placeholder="Link post https://..." value="${esc(links[idx] || '')}">
-            <button type="button" onclick="copyFromInput('slotLink_${idx}', 'Link Post ${idx + 1}')" title="Copy Link Post ${idx + 1}" aria-label="Copy Link Post ${idx + 1}" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-lg bg-surface hover:bg-petal/40 border border-line text-ink transition">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
+      <div id="rateCardPrintArea" class="rounded-xl overflow-hidden border border-line bg-canvas text-ink">
+        <div class="rc-stripes"></div>
+        <div class="p-4 space-y-4">
+          <div class="text-center">
+            <div class="inline-flex items-baseline gap-1.5">
+              <h2 contenteditable="true" class="font-extrabold text-3xl text-ink outline-none">Rate Card</h2>
+              <span contenteditable="true" class="px-2 py-0.5 rounded-full bg-butter border border-ink text-[10px] font-bold outline-none">2026</span>
+            </div>
+            <div contenteditable="true" id="rcCreatorName" class="font-display text-xl text-muted tracking-widest mt-0.5 outline-none">FAUZA TAZKIA</div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-12 text-[11px] font-semibold text-muted shrink-0">Boost</span>
-            <input type="text" id="slotBoost_${idx}" class="slot-boost-input flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface border border-line text-[11px] outline-none focus:ring-1 focus:ring-ink" placeholder="Boost code (opsional)" value="${esc(boosts[idx] || '')}">
-            <button type="button" onclick="copyFromInput('slotBoost_${idx}', 'Boost Code ${idx + 1}')" title="Copy Boost Code ${idx + 1}" aria-label="Copy Boost Code ${idx + 1}" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-lg bg-surface hover:bg-petal/40 border border-line text-ink transition">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
+
+          <div>
+            <h4 class="font-display text-lg border-b border-line pb-1 mb-2">SERVICE &amp; RATE CARD</h4>
+            <div id="rcServicesList" class="space-y-1.5 text-xs"></div>
+            <button type="button" id="btnAddRcService" class="mt-2 px-2.5 py-1 rounded-lg bg-surface border border-line text-[10px] font-semibold">+ Tambah Layanan</button>
+          </div>
+
+          <div class="bg-butter rounded-xl p-3 border border-line space-y-3 text-[11px]">
+            <div>
+              <h4 class="font-display text-base mb-0.5">SIGNATURE PACKAGE</h4>
+              <div contenteditable="true" class="font-bold outline-none">Paket 3x VT + Boost Code</div>
+              <div contenteditable="true" class="inline-block mt-1 px-2 py-0.5 rounded-full bg-ink text-petal text-[10px] font-bold outline-none">250k</div>
+              <ul contenteditable="true" class="mt-1.5 space-y-0.5 list-disc list-inside text-ink/90 outline-none">
+                <li>3x Short-form Video (TikTok / Reels / Shopee)</li>
+                <li>Include Boost Code 30 hari</li>
+                <li>Konsep, editing, dan caption</li>
+              </ul>
+            </div>
+            <div class="pt-2 border-t border-line">
+              <h4 class="font-display text-base mb-0.5">TERMS &amp; CONDITIONS</h4>
+              <ul contenteditable="true" class="space-y-0.5 list-disc list-inside text-ink/90 outline-none">
+                <li>Estimasi pengerjaan H+3 kerja setelah brief lengkap.</li>
+                <li>Gratis 1x revisi minor (teks / potongan klip).</li>
+                <li>Produk sampel tidak dikembalikan kecuali ada kesepakatan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Social Media Badges (SVG-safe for html2canvas) -->
+          <div class="pt-2 border-t border-line">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-semibold">
+              <span data-rc-social="tiktok" class="rc-social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line leading-none">
+                <svg width="14" height="14" style="overflow:visible;" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path></svg>
+                <span contenteditable="true" id="rcTiktok" class="outline-none">@tazkiafauza</span>
+                <button type="button" data-rc-hide="tiktok" class="rc-hide-social text-muted hover:text-rose-600 font-bold ml-0.5">✕</button>
+              </span>
+              <span data-rc-social="instagram" class="rc-social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line leading-none">
+                <svg width="14" height="14" style="overflow:visible;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+                <span contenteditable="true" id="rcInstagram" class="outline-none">@tazkiafauza</span>
+                <button type="button" data-rc-hide="instagram" class="rc-hide-social text-muted hover:text-rose-600 font-bold ml-0.5">✕</button>
+              </span>
+              <span data-rc-social="shopee" class="rc-social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line leading-none">
+                <span class="font-extrabold text-[11px] leading-none">S</span>
+                <span contenteditable="true" id="rcShopee" class="outline-none">rumahlemon</span>
+                <button type="button" data-rc-hide="shopee" class="rc-hide-social text-muted hover:text-rose-600 font-bold ml-0.5">✕</button>
+              </span>
+              <span data-rc-social="threads" class="rc-social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line leading-none">
+                <span class="font-extrabold text-[11px] leading-none">@</span>
+                <span contenteditable="true" id="rcThreads" class="outline-none">@tazkiafauza</span>
+                <button type="button" data-rc-hide="threads" class="rc-hide-social text-muted hover:text-rose-600 font-bold ml-0.5">✕</button>
+              </span>
+              <span data-rc-social="email" class="rc-social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line leading-none">
+                <svg width="14" height="14" style="overflow:visible;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span contenteditable="true" id="rcEmail" class="outline-none">fauzatazkia15@gmail.com</span>
+                <button type="button" data-rc-hide="email" class="rc-hide-social text-muted hover:text-rose-600 font-bold ml-0.5">✕</button>
+              </span>
+            </div>
+            <div class="text-center mt-2">
+              <button type="button" id="btnResetRcSocials" class="hidden text-[10px] font-semibold text-muted underline">Tampilkan semua</button>
+            </div>
           </div>
         </div>
-      `).join('');
+        <div class="rc-stripes"></div>
+      </div>
+    </div>
+  </div>
 
-      const updateBadge = () => {
-        const filled = Array.from(container.querySelectorAll('.slot-link-input')).filter((el) => el.value.trim() !== '').length;
-        if (badge) badge.textContent = `${filled}/${count} · Sisa ${Math.max(0, count - filled)}`;
-      };
-      container.querySelectorAll('.slot-link-input').forEach((inp) => inp.addEventListener('input', updateBadge));
-      updateBadge();
-    }
+  <!-- ==================== SINGLE CLEAN APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'fauza_tracker_collabs_v3';
+      const IDEAS_KEY = 'fauza_tracker_ideas_v3';
+      const PROFILE_KEY = 'fauza_tracker_profile_v3';
+      const THEME_KEY = 'fauza_tracker_theme_v3';
+      const RC_KEY = 'fauza_tracker_rc_v3';
+      const RC_HIDDEN_KEY = 'fauza_tracker_rc_hidden_v3';
 
-    document.getElementById('formSow').addEventListener('input', (e) => {
-      const container = document.getElementById('postSlotsContainer');
-      const curLinks = container ? Array.from(container.querySelectorAll('.slot-link-input')).map((el) => el.value) : [];
-      const curBoosts = container ? Array.from(container.querySelectorAll('.slot-boost-input')).map((el) => el.value) : [];
-      buildPostSlots(e.target.value, curLinks, curBoosts);
-    });
+      const DEFAULT_RC = [
+        { name: '1x VT + Boost Code', price: '50k' },
+        { name: '1x VT Mirroring IG Story', price: '75k' },
+        { name: '1x Shopee Video', price: '50k' },
+        { name: '1x Reels + IG Story', price: '65k' },
+        { name: 'Owning Content', price: '100k' }
+      ];
 
-    function renderAll() {
-      const sel = document.getElementById('monthSelect');
-      const label = document.getElementById('dashboardMonthLabel');
-      if (sel && label) label.textContent = sel.options[sel.selectedIndex]?.text || '';
-
-      const ym = sel ? sel.value : 'ALL';
-      const inMonth = collabs.filter((c) => ym === 'ALL' || (c.deadlineDate && c.deadlineDate.startsWith(ym)));
-      const paidItems = inMonth.filter((c) => c.collabType === 'Paid' && c.paymentStatus === 'paid');
-      const pendingItems = inMonth.filter((c) => c.collabType === 'Paid' && c.paymentStatus !== 'paid');
-      const paid = paidItems.reduce((a, b) => a + Number(b.amountDeal || 0), 0);
-      const pending = pendingItems.reduce((a, b) => a + Number(b.amountDeal || 0), 0);
-      const totalSow = inMonth.reduce((a, b) => a + Math.max(1, Number(b.sow || 1)), 0);
-      const totalPosted = inMonth.reduce((a, b) => a + Number(b.postedCount || 0), 0);
-      const doneCount = inMonth.filter((c) => Number(c.postedCount || 0) >= Math.max(1, Number(c.sow || 1))).length;
-      const activeItems = inMonth.filter((c) => Number(c.postedCount || 0) < Math.max(1, Number(c.sow || 1)));
-      const paidRatioCount = inMonth.filter((c) => c.collabType === 'Paid').length;
-      const barterRatioCount = inMonth.filter((c) => c.collabType === 'Barter').length;
-
-      document.getElementById('kpiPaidMoney').textContent = formatRupiah(paid);
-      document.getElementById('kpiPaidCountLabel').textContent = `${paidItems.length} lunas`;
-      document.getElementById('kpiTotalCollabs').textContent = inMonth.length;
-      document.getElementById('kpiActiveCount').textContent = activeItems.length;
-      document.getElementById('kpiTotalPosted').textContent = totalPosted;
-      document.getElementById('kpiTotalSowLabel').textContent = `of ${totalSow}`;
-      document.getElementById('kpiSisaSow').textContent = `${Math.max(0, totalSow - totalPosted)} post`;
-      document.getElementById('kpiPendingMoney').textContent = formatRupiah(pending);
-      document.getElementById('kpiPendingCount').textContent = pendingItems.length;
-      document.getElementById('kpiPaidRatio').textContent = paidRatioCount;
-      document.getElementById('kpiBarterRatio').textContent = barterRatioCount;
-
-      // Prioritas Post List
-      document.getElementById('priorityCountLabel').textContent = `${activeItems.length} aktif`;
-      const prioEl = document.getElementById('priorityList');
-      if (prioEl) {
-        const sortedPrio = [...activeItems].sort((a, b) => (a.deadlineDate || '').localeCompare(b.deadlineDate || '')).slice(0, 5);
-        prioEl.innerHTML = sortedPrio.length
-          ? sortedPrio.map((p) => `
-              <div class="py-2 flex items-center justify-between gap-2">
-                <span class="font-semibold text-ink truncate">${esc(p.productName)}</span>
-                <span class="text-muted shrink-0 tabular-nums">${esc(p.deadlineDate || '-')}</span>
-              </div>
-            `).join('')
-          : `<div class="py-3 text-center text-muted">Semua kerjasama sudah selesai 🎉</div>`;
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
-      const list = getFilteredCollabs();
-      document.getElementById('tableCountLabel').textContent = `${list.length} item`;
-      const tbody = document.getElementById('collabTableBody');
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="2" class="py-10 text-center text-xs text-muted">Belum ada data kerjasama. Klik tombol <b>+</b> di bawah untuk menambahkan!</td></tr>`;
-      } else {
-        tbody.innerHTML = list.map((item) => {
-          const sow = Math.max(1, Number(item.sow || 1));
-          const posted = Math.max(0, Number(item.postedCount || 0));
-          const isComplete = posted >= sow;
-          const pct = Math.min(100, Math.round((posted / sow) * 100));
-          const platformsText = (item.platforms || []).join(', ');
-          const mirrorArr = [...(item.mirroring || [])];
-          if (item.mirroringOther) mirrorArr.push(item.mirroringOther);
-          const mirrorText = mirrorArr.join(', ');
-          const isPaid = item.paymentStatus === 'paid';
+      let collabs = loadJson(STORAGE_KEY, []);
+      let contentIdeas = loadJson(IDEAS_KEY, []);
+      let rcServices = loadJson(RC_KEY, DEFAULT_RC);
+      let rcHiddenSocials = loadJson(RC_HIDDEN_KEY, []);
+      let activeFilter = 'All';
+      let ideaVariantIdx = 0;
+      let currentBriefImage = '';
 
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2000);
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function formatRp(n) {
+        return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+      }
+
+      window.copyText = function (text, label) {
+        if (!text) { showToast('Masih kosong'); return; }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast((label || 'Teks') + ' disalin!');
+        } catch (e) {
+          showToast('Gagal menyalin');
+        }
+        document.body.removeChild(ta);
+      };
+
+      window.copyFromInput = function (id, label) {
+        const el = document.getElementById(id);
+        if (!el || !el.value) { showToast('Kolom masih kosong'); return; }
+        window.copyText(el.value, label);
+      };
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      }
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      // Theme Switcher
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        document.querySelectorAll('.theme-dot').forEach((d) => {
+          const active = d.dataset.themePick === theme;
+          d.classList.toggle('ring-2', active);
+          d.classList.toggle('ring-offset-1', active);
+        });
+      }
+      document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
+      });
+
+      // Month Selector
+      function populateMonths() {
+        const sel = document.getElementById('monthSelect');
+        const names = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const set = new Set(['2026-12']);
+        const now = new Date();
+        for (let i = -2; i <= 4; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+          set.add(d.toISOString().slice(0, 7));
+        }
+        collabs.forEach((c) => { if (c.deadlineDate) set.add(c.deadlineDate.slice(0, 7)); });
+        const sorted = Array.from(set).sort().reverse();
+        sel.innerHTML = sorted.map((ym) => {
+          const [y, m] = ym.split('-');
+          return `<option value="${ym}">${names[Number(m) - 1]} ${y}</option>`;
+        }).join('') + '<option value="ALL">Semua Bulan</option>';
+        sel.value = sorted.includes('2026-12') ? '2026-12' : 'ALL';
+      }
+
+      // Barter Nominal Lock
+      const elCollabType = document.getElementById('formCollabType');
+      const elAmountDeal = document.getElementById('formAmountDeal');
+      const elLockIcon = document.getElementById('nominalLockIcon');
+
+      function syncBarterLock() {
+        if (elCollabType.value === 'Barter') {
+          elAmountDeal.disabled = true;
+          elAmountDeal.value = 'Barter - tanpa nominal';
+          elAmountDeal.classList.add('bg-gray-200', 'text-gray-500', 'pl-8', 'cursor-not-allowed');
+          elAmountDeal.classList.remove('bg-canvas');
+          elLockIcon.classList.remove('hidden');
+        } else {
+          elAmountDeal.disabled = false;
+          if (elAmountDeal.value === 'Barter - tanpa nominal') elAmountDeal.value = '';
+          elAmountDeal.classList.remove('bg-gray-200', 'text-gray-500', 'pl-8', 'cursor-not-allowed');
+          elAmountDeal.classList.add('bg-canvas');
+          elLockIcon.classList.add('hidden');
+        }
+      }
+      elCollabType.addEventListener('change', syncBarterLock);
+
+      // Mirroring Other Input
+      const elMirror = document.getElementById('formMirroring');
+      const elMirrorWrap = document.getElementById('mirroringOtherWrap');
+      elMirror.addEventListener('change', () => {
+        elMirrorWrap.classList.toggle('hidden', elMirror.value !== 'Lainnya');
+      });
+
+      document.getElementById('btnOpenReportUrl').addEventListener('click', () => {
+        const u = document.getElementById('formReportUrl').value.trim();
+        if (!u) { showToast('Link report masih kosong'); return; }
+        window.open(/^https?:\/\//i.test(u) ? u : 'https://' + u, '_blank', 'noopener');
+      });
+
+      // Dynamic Slot Link Post & Boost Code
+      function buildPostSlots(sowCount, links, boosts) {
+        const container = document.getElementById('postSlotsContainer');
+        const badge = document.getElementById('slotProgressBadge');
+        const count = Math.max(1, Number(sowCount || 1));
+        const lArr = Array.isArray(links) ? links : [];
+        const bArr = Array.isArray(boosts) ? boosts : [];
+
+        container.innerHTML = Array.from({ length: count }, (_, idx) => `
+          <div class="p-2 rounded-xl bg-canvas border border-line space-y-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-11 text-[10px] font-bold shrink-0">Post ${idx + 1}</span>
+              <input type="text" id="slotLink_${idx}" class="slot-link-input flex-1 min-w-0 px-2 py-1 rounded-lg bg-surface border border-line text-[11px]" placeholder="Link post https://..." value="${esc(lArr[idx] || '')}">
+              <button type="button" onclick="copyFromInput('slotLink_${idx}','Link Post ${idx + 1}')" class="w-7 h-7 shrink-0 rounded-lg bg-surface border border-line flex items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-11 text-[10px] font-semibold text-muted shrink-0">Boost ${idx + 1}</span>
+              <input type="text" id="slotBoost_${idx}" class="slot-boost-input flex-1 min-w-0 px-2 py-1 rounded-lg bg-surface border border-line text-[11px]" placeholder="Boost code (opsional)" value="${esc(bArr[idx] || '')}">
+              <button type="button" onclick="copyFromInput('slotBoost_${idx}','Boost Code ${idx + 1}')" class="w-7 h-7 shrink-0 rounded-lg bg-surface border border-line flex items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        const refreshBadge = () => {
+          const filled = Array.from(container.querySelectorAll('.slot-link-input')).filter((el) => el.value.trim() !== '').length;
+          badge.textContent = `${filled}/${count} · Sisa ${Math.max(0, count - filled)}`;
+        };
+        container.querySelectorAll('.slot-link-input').forEach((inp) => inp.addEventListener('input', refreshBadge));
+        refreshBadge();
+      }
+
+      document.getElementById('formSow').addEventListener('input', (e) => {
+        const curLinks = Array.from(document.querySelectorAll('.slot-link-input')).map((el) => el.value);
+        const curBoosts = Array.from(document.querySelectorAll('.slot-boost-input')).map((el) => el.value);
+        buildPostSlots(e.target.value, curLinks, curBoosts);
+      });
+
+      // Render Collab Row
+      function renderRow(c) {
+        const sow = Math.max(1, Number(c.sow || 1));
+        const posted = Array.isArray(c.postLinks) ? c.postLinks.filter((v) => v.trim() !== '').length : Number(c.postedCount || 0);
+        const done = posted >= sow;
+        const pct = Math.min(100, Math.round((posted / sow) * 100));
+        const isLunas = c.paymentStatus === 'Lunas';
+
+        return `
+          <tr class="${done ? 'row-done' : ''}">
+            <td class="py-3 px-3 align-top">
+              <div class="font-semibold text-[12px] ${done ? 'line-through text-muted' : 'text-ink'}">${esc(c.productName)}</div>
+              <div class="flex flex-wrap items-center gap-1 mt-1 text-[10px] text-muted">
+                <span class="px-1.5 py-0.5 rounded bg-canvas border border-line font-semibold text-ink">${esc(c.collabType)}</span>
+                ${c.collabType !== 'Barter' ? `<span class="font-medium">${formatRp(c.amountDeal)}</span>` : ''}
+                ${c.platform ? `<span>· ${esc(c.platform)}</span>` : ''}
+                ${c.arrivedDate ? `<span>· Terima: ${esc(c.arrivedDate)}</span>` : ''}
+                ${c.reportUrl ? `<a href="${esc(/^https?:\/\//i.test(c.reportUrl) ? c.reportUrl : 'https://' + c.reportUrl)}" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded bg-petal/50 text-ink font-semibold">Report ↗</a>` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-3 align-top">
+              <div class="text-[11px] font-semibold text-ink mb-1">${esc(c.deadlineDate || '-')}</div>
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="font-bold">${posted}/${sow}</span>
+                <span class="${done ? 'text-emerald-700 font-bold' : 'text-muted'}">${done ? 'Selesai' : `Sisa ${sow - posted}`}</span>
+              </div>
+              <div class="w-full h-1.5 bg-canvas rounded-full overflow-hidden mb-2">
+                <div class="h-full rounded-full ${done ? 'bg-emerald-500' : 'bg-ink'}" style="width:${pct}%"></div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="toggleLunas('${c.id}')" title="${isLunas ? 'Ubah ke Pending' : 'Tandai Lunas'}" class="w-7 h-7 rounded-lg border flex items-center justify-center ${isLunas ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700'}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" onclick="editCollab('${c.id}')" title="Edit" class="w-7 h-7 rounded-lg bg-surface border border-line flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+                <button type="button" onclick="deleteCollab('${c.id}')" title="Hapus" class="w-7 h-7 rounded-lg text-muted hover:text-rose-600 flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+
+      function renderAll() {
+        const sel = document.getElementById('monthSelect');
+        document.getElementById('dashboardMonthLabel').textContent = sel.options[sel.selectedIndex]?.text || '';
+        const ym = sel.value;
+
+        const inMonth = collabs.filter((c) => ym === 'ALL' || (c.deadlineDate && c.deadlineDate.startsWith(ym)));
+        const lunasItems = inMonth.filter((c) => c.collabType !== 'Barter' && c.paymentStatus === 'Lunas');
+        const pendingItems = inMonth.filter((c) => c.collabType !== 'Barter' && c.paymentStatus !== 'Lunas');
+        const paidTotal = lunasItems.reduce((a, b) => a + Number(b.amountDeal || 0), 0);
+        const pendingTotal = pendingItems.reduce((a, b) => a + Number(b.amountDeal || 0), 0);
+        const totalSow = inMonth.reduce((a, b) => a + Math.max(1, Number(b.sow || 1)), 0);
+        const totalPosted = inMonth.reduce((a, b) => a + (Array.isArray(b.postLinks) ? b.postLinks.filter((v) => v.trim() !== '').length : 0), 0);
+        const activeItems = inMonth.filter((c) => {
+          const p = Array.isArray(c.postLinks) ? c.postLinks.filter((v) => v.trim() !== '').length : 0;
+          return p < Math.max(1, Number(c.sow || 1));
+        });
+
+        document.getElementById('kpiPaidMoney').textContent = formatRp(paidTotal);
+        document.getElementById('kpiPaidCountLabel').textContent = `${lunasItems.length} lunas`;
+        document.getElementById('kpiTotalCollabs').textContent = inMonth.length;
+        document.getElementById('kpiActiveCount').textContent = activeItems.length;
+        document.getElementById('kpiTotalPosted').textContent = totalPosted;
+        document.getElementById('kpiTotalSowLabel').textContent = `of ${totalSow}`;
+        document.getElementById('kpiSisaSow').textContent = `${Math.max(0, totalSow - totalPosted)} post`;
+        document.getElementById('kpiPendingMoney').textContent = formatRp(pendingTotal);
+        document.getElementById('kpiPendingCount').textContent = pendingItems.length;
+        document.getElementById('kpiPaidRatio').textContent = inMonth.filter((c) => c.collabType === 'Paid').length;
+        document.getElementById('kpiBarterRatio').textContent = inMonth.filter((c) => c.collabType === 'Barter').length;
+
+        // Prioritas Post
+        document.getElementById('priorityCountLabel').textContent = `${activeItems.length} aktif`;
+        const prioEl = document.getElementById('priorityList');
+        const prioSorted = [...activeItems].sort((a, b) => (a.deadlineDate || '').localeCompare(b.deadlineDate || '')).slice(0, 4);
+        prioEl.innerHTML = prioSorted.length
+          ? prioSorted.map((p) => `<div class="py-1.5 flex justify-between gap-2"><span class="font-semibold truncate">${esc(p.productName)}</span><span class="text-muted shrink-0">${esc(p.deadlineDate || '-')}</span></div>`).join('')
+          : '<div class="py-2 text-center text-muted">Belum ada jadwal aktif.</div>';
+
+        // Filtered & Auto-Sorted Table
+        const filtered = inMonth.filter((c) => {
+          const p = Array.isArray(c.postLinks) ? c.postLinks.filter((v) => v.trim() !== '').length : 0;
+          const isDone = p >= Math.max(1, Number(c.sow || 1));
+          return activeFilter === 'All' || (activeFilter === 'Done' && isDone) || (activeFilter === 'Incomplete' && !isDone);
+        });
+        document.getElementById('tableCountLabel').textContent = `${filtered.length} item`;
+        const tbody = document.getElementById('collabTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="2" class="py-8 text-center text-muted">Belum ada kerjasama. Klik tombol <b>+</b> di bawah!</td></tr>';
+        } else {
+          const ongoing = filtered.filter((c) => (Array.isArray(c.postLinks) ? c.postLinks.filter((v) => v.trim() !== '').length : 0) < Math.max(1, Number(c.sow || 1)))
+            .sort((a, b) => (a.deadlineDate || '9999').localeCompare(b.deadlineDate || '9999'));
+          const done = filtered.filter((c) => (Array.isArray(c.postLinks) ? c.postLinks.filter((v) => v.trim() !== '').length : 0) >= Math.max(1, Number(c.sow || 1)))
+            .sort((a, b) => (b.deadlineDate || '').localeCompare(a.deadlineDate || ''));
+
+          let html = ongoing.map(renderRow).join('');
+          if (done.length) {
+            html += `<tr class="bg-canvas border-y border-line"><td colspan="2" class="py-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-muted">Sudah Selesai (${done.length})</td></tr>`;
+            html += done.map(renderRow).join('');
+          }
+          tbody.innerHTML = html;
+        }
+
+        renderIdeas();
+      }
+
+      function renderIdeas() {
+        const grid = document.getElementById('ideasGrid');
+        if (!contentIdeas.length) {
+          grid.innerHTML = '<div class="bg-surface border border-line rounded-2xl p-5 text-center text-xs text-muted">Belum ada ide konten. Klik <b>+ Tambah Ide</b>!</div>';
+          return;
+        }
+
+        grid.innerHTML = contentIdeas.map((idea) => {
+          const hasBrief = idea.briefText || idea.briefLink || idea.briefImage;
+          const safeLink = idea.briefLink ? (/^https?:\/\//i.test(idea.briefLink) ? idea.briefLink : 'https://' + idea.briefLink) : '';
           return `
-            <tr class="${isComplete ? 'row-done' : 'hover:bg-canvas/50'} transition">
-              <td class="py-3.5 px-3.5 sm:px-5 align-top">
-                <div class="font-semibold text-sm ${isComplete ? 'line-through text-muted' : 'text-ink'}">${esc(item.productName)}</div>
-                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-1 text-[11px] text-muted">
-                  <span>${esc(item.collabType)}</span>
-                  ${item.collabType === 'Paid' ? `<span class="tabular-nums font-medium">· ${formatRupiah(item.amountDeal)}</span>` : ''}
-                  ${platformsText ? `<span>· ${esc(platformsText)}</span>` : ''}
-                  ${mirrorText ? `<span>· Mirror: ${esc(mirrorText)}</span>` : ''}
-                  ${item.arrivedDate ? `<span>· Terima: ${esc(item.arrivedDate)}</span>` : ''}
-                  ${item.boostCode ? `<span>· Boost: ${esc(item.boostCode)}</span>` : ''}
+            <div class="bg-surface border border-line rounded-2xl p-3.5 shadow-sm space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-ink truncate">${esc(idea.product)}</div>
+                  <div class="text-[10px] text-muted font-semibold mt-0.5">${esc(idea.style || 'Pertanyaan (Question Hook)')}</div>
                 </div>
-              </td>
-              <td class="py-3.5 px-3 sm:px-5 align-top">
-                <div class="text-[11px] font-semibold text-ink mb-1.5">${esc(item.deadlineDate || '-')}</div>
-                <div class="flex items-center justify-between text-[11px] mb-1">
-                  <span class="font-semibold tabular-nums">${posted}/${sow}</span>
-                  <span class="${isComplete ? 'text-emerald-700 font-semibold' : 'text-muted'}">${isComplete ? 'Lengkap' : `Sisa ${sow - posted}`}</span>
+                <button type="button" onclick="deleteIdea('${idea.id}')" title="Hapus Ide" class="text-muted hover:text-rose-600 text-xs font-bold shrink-0 px-1">✕</button>
+              </div>
+              ${hasBrief ? `
+                <div class="bg-canvas/80 border border-line rounded-xl p-2 space-y-1 text-[11px]">
+                  ${idea.briefText ? `<div class="text-ink/90">${esc(idea.briefText)}</div>` : ''}
+                  <div class="flex items-center gap-2">
+                    ${safeLink ? `<a href="${esc(safeLink)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-petal/50 text-ink font-semibold text-[10px]">Link Brief ↗</a>` : ''}
+                    ${idea.briefImage ? `<img src="${idea.briefImage}" alt="Brief" class="w-8 h-8 rounded object-cover border border-line">` : ''}
+                  </div>
                 </div>
-                <div class="w-full h-1.5 bg-canvas rounded-full overflow-hidden mb-2.5">
-                  <div class="h-full rounded-full ${isComplete ? 'bg-emerald-500' : 'bg-ink'}" style="width:${pct}%"></div>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="copyText('${esc(item.reportUrl || '')}', 'Link')" title="Salin Link" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-surface hover:bg-canvas border border-line text-ink">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                  </button>
-                  <button type="button" onclick="togglePaid('${item.id}')" title="${isPaid ? 'Tandai Pending' : 'Tandai Lunas'}" class="w-7 h-7 inline-flex items-center justify-center rounded-lg border ${isPaid ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700'}">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-                  </button>
-                  <button type="button" onclick="openEditCollab('${item.id}')" title="Edit" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-surface hover:bg-canvas border border-line text-ink">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  </button>
-                  <button type="button" onclick="deleteCollab('${item.id}')" title="Hapus" class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
+              ` : ''}
+              ${idea.hook ? `<div><div class="flex justify-between text-[10px] font-bold text-muted mb-0.5"><span>HOOK</span><button type="button" onclick="copyText(${JSON.stringify(idea.hook)}, 'Hook')" class="underline">Copy</button></div><div class="font-semibold text-ink">${esc(idea.hook)}</div></div>` : ''}
+              ${idea.vo ? `<div><div class="flex justify-between text-[10px] font-bold text-muted mb-0.5"><span>VOICE OVER</span><button type="button" onclick="copyText(${JSON.stringify(idea.vo)}, 'Voice Over')" class="underline">Copy</button></div><div class="text-ink/90 leading-relaxed whitespace-pre-line">${esc(idea.vo)}</div></div>` : ''}
+              ${idea.tos ? `<div><div class="flex justify-between text-[10px] font-bold text-muted mb-0.5"><span>TEKS ON SCREEN</span><button type="button" onclick="copyText(${JSON.stringify(idea.tos)}, 'Teks on Screen')" class="underline">Copy</button></div><div class="text-ink/90 whitespace-pre-line bg-butter rounded-lg p-2 border border-line">${esc(idea.tos)}</div></div>` : ''}
+              ${idea.caption ? `<div><div class="flex justify-between text-[10px] font-bold text-muted mb-0.5"><span>CAPTION</span><button type="button" onclick="copyText(${JSON.stringify(idea.caption)}, 'Caption')" class="underline">Copy</button></div><div class="text-ink/80 whitespace-pre-line">${esc(idea.caption)}</div></div>` : ''}
+            </div>
           `;
         }).join('');
       }
 
-      renderIdeas();
-    }
+      // Instant Local AI Idea Generator (Product-Specific, Super Short VO from Brief Points, 1-Sentence Caption)
+      function generateInstantIdea() {
+        const raw = document.getElementById('ideaProduct').value.trim();
+        const product = raw || 'produk ini';
+        const style = document.getElementById('ideaStyle').value;
+        const rawBrief = document.getElementById('ideaBriefText').value.trim();
+        const pTag = product.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'review';
 
-    function renderIdeas() {
-      const grid = document.getElementById('ideasGrid');
-      if (!contentIdeas.length) {
-        grid.innerHTML = `<div class="col-span-full bg-surface border border-line rounded-2xl p-6 text-center text-xs text-muted">Belum ada ide konten. Klik <b>+ Tambah Ide</b> untuk menyimpan hook, VO, dan caption.</div>`;
-        return;
-      }
-      grid.innerHTML = contentIdeas.map((idea) => `
-        <div class="bg-surface border border-line rounded-2xl p-4 shadow-sm space-y-2 text-xs">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-sm text-ink">${esc(idea.product)}</div>
-              <span class="inline-block px-2 py-0.5 rounded-full bg-petal/60 text-[10px] font-semibold mt-0.5">${esc(idea.style)}</span>
-            </div>
-            <button type="button" onclick="deleteIdea('${idea.id}')" class="text-muted hover:text-rose-600 font-bold">✕</button>
-          </div>
-          ${idea.hook ? `<div><b>Hook:</b> ${esc(idea.hook)} <button type="button" onclick="copyText('${esc(idea.hook)}','Hook')" class="underline font-semibold ml-1">Copy</button></div>` : ''}
-          ${idea.vo ? `<div><b>VO:</b> ${esc(idea.vo)} <button type="button" onclick="copyText('${esc(idea.vo)}','VO')" class="underline font-semibold ml-1">Copy</button></div>` : ''}
-          ${idea.caption ? `<div><b>Caption:</b> ${esc(idea.caption)} <button type="button" onclick="copyText('${esc(idea.caption)}','Caption')" class="underline font-semibold ml-1">Copy</button></div>` : ''}
-        </div>
-      `).join('');
-    }
+        // Parse up to 3 short key points from Brief / Product Knowledge (newlines, bullets, commas, semicolons)
+        const briefPoints = rawBrief
+          ? rawBrief
+              .split(/[\n,;•]+|\s+-\s+|\s+\*\s+/)
+              .map((s) => s.replace(/^[-*•\d.)\s]+/, '').replace(/[.!?]+$/, '').trim())
+              .filter((s) => s.length > 2)
+              .slice(0, 3)
+              .map((s) => (s.length > 40 ? s.slice(0, 38).trim() + '…' : s))
+          : [];
 
-    // Collab CRUD
-    const elMirroringSelect = document.getElementById('formMirroringSelect');
-    const elMirroringOtherWrap = document.getElementById('mirroringOtherWrap');
-    if (elMirroringSelect && elMirroringOtherWrap) {
-      elMirroringSelect.addEventListener('change', () => {
-        elMirroringOtherWrap.classList.toggle('hidden', elMirroringSelect.value !== 'Lainnya');
-      });
-    }
+        const p = product.toLowerCase();
+        let ctx = { pain: 'hasilnya kurang maksimal', goal: 'hasil lebih rapi', use: 'nyaman dipakai harian', tag: 'reviewjujur' };
+        if (/mascara|maskara/.test(p)) ctx = { pain: 'bulu mata turun dan menggumpal', goal: 'bulu mata lentik seharian', use: 'anti panda eyes', tag: 'mascara' };
+        else if (/serum/.test(p)) ctx = { pain: 'kulit masih kusam', goal: 'kulit lebih cerah dan sehat', use: 'ringan nggak lengket', tag: 'serum' };
+        else if (/sunscreen|spf/.test(p)) ctx = { pain: 'whitecast dan berminyak', goal: 'terlindungi tapi tetap ringan', use: 'enak buat di-reapply', tag: 'sunscreen' };
+        else if (/toner/.test(p)) ctx = { pain: 'kulit ketarik habis cuci muka', goal: 'kulit lembap dan segar', use: 'cepat meresap', tag: 'toner' };
+        else if (/lip|lipstick|liptint|lipcream/.test(p)) ctx = { pain: 'bibir kering dan cepat pudar', goal: 'bibir fresh seharian', use: 'nyaman buat makan minum', tag: 'lipproduct' };
+        else if (/cushion/.test(p)) ctx = { pain: 'gampang crack atau oksidasi', goal: 'makeup flawless natural', use: 'ringan seharian', tag: 'cushion' };
+        else if (/bedak|powder/.test(p)) ctx = { pain: 'wajah cepat kilap dan cakey', goal: 'makeup halus tahan lama', use: 'nggak berat di wajah', tag: 'bedak' };
+        else if (/parfum|perfume|bodymist/.test(p)) ctx = { pain: 'wanginya cepat hilang', goal: 'wangi awet seharian', use: 'enak buat harian', tag: 'parfum' };
+        else if (/moisturizer|cream/.test(p)) ctx = { pain: 'kulit kering dan kusam', goal: 'kulit lembap dan kenyal', use: 'adem tanpa rasa gerah', tag: 'moisturizer' };
 
-    function openAddCollabModal() {
-      document.getElementById('modalTitle').textContent = 'Tambah Kerjasama';
-      document.getElementById('collabForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('formSow').value = 1;
-      document.getElementById('formPlatformSelect').value = '';
-      document.getElementById('formMirroringSelect').value = '';
-      if (elMirroringOtherWrap) elMirroringOtherWrap.classList.add('hidden');
-      document.getElementById('formDeadlineDate').value = new Date().toISOString().slice(0, 10);
-      buildPostSlots(1, [], []);
-      openModal('collabModal');
-    }
-    window.openEditCollab = function(id) {
-      const c = collabs.find((x) => x.id === id);
-      if (!c) return;
-      document.getElementById('modalTitle').textContent = 'Edit Kerjasama';
-      document.getElementById('editId').value = c.id;
-      document.getElementById('formProductName').value = c.productName || '';
-      document.getElementById('formCollabType').value = c.collabType || 'Paid';
-      const sow = Math.max(1, Number(c.sow || 1));
-      document.getElementById('formSow').value = sow;
-      document.getElementById('formAmountDeal').value = c.amountDeal || '';
-      document.getElementById('formPaymentStatus').value = c.paymentStatus || 'pending';
-      document.getElementById('formArrivedDate').value = c.arrivedDate || '';
-      document.getElementById('formDeadlineDate').value = c.deadlineDate || '';
-      document.getElementById('formPlatformSelect').value = (c.platforms && c.platforms[0]) ? c.platforms[0] : '';
-      const firstMirror = (c.mirroring && c.mirroring[0]) ? c.mirroring[0] : '';
-      if (c.mirroringOther) {
-        document.getElementById('formMirroringSelect').value = 'Lainnya';
-        document.getElementById('formMirroringOther').value = c.mirroringOther;
-        if (elMirroringOtherWrap) elMirroringOtherWrap.classList.remove('hidden');
-      } else {
-        document.getElementById('formMirroringSelect').value = firstMirror;
-        document.getElementById('formMirroringOther').value = '';
-        if (elMirroringOtherWrap) elMirroringOtherWrap.classList.add('hidden');
-      }
-      const links = Array.isArray(c.postLinks) ? c.postLinks : (c.reportUrl ? [c.reportUrl] : []);
-      const boosts = Array.isArray(c.boostCodes) ? c.boostCodes : (c.boostCode ? [c.boostCode] : []);
-      buildPostSlots(sow, links, boosts);
-      openModal('collabModal');
-    };
-    window.togglePaid = function(id) {
-      const c = collabs.find((x) => x.id === id);
-      if (!c) return;
-      c.paymentStatus = c.paymentStatus === 'paid' ? 'pending' : 'paid';
-      saveJson(STORAGE_KEY, collabs);
-      renderAll();
-    };
-    window.deleteCollab = function(id) {
-      collabs = collabs.filter((x) => x.id !== id);
-      saveJson(STORAGE_KEY, collabs);
-      renderAll();
-      showToast('Kerjasama dihapus');
-    };
+        const map = {
+          'Pertanyaan (Question Hook)': [
+            `Jujur, ${product} ini beneran bagus atau cuma rame doang?`,
+            `Masih kesel sama ${ctx.pain} sebelum coba ${product}?`
+          ],
+          'Fakta / Statistik (Data Hook)': [
+            `Banyak yang nggak cocok karena ${ctx.pain}, nah ${product} ini beda.`,
+            `Cuma sebentar pakai ${product}, langsung bantu ${ctx.goal}.`
+          ],
+          'Negatif / Masalah (Negative & Pain Hook)': [
+            `Stop drama ${ctx.pain}, mending pindah ke ${product}.`,
+            `Nyesel baru tau ${product}, dulu sering banget ${ctx.pain}.`
+          ],
+          'Curiosity Hook': [
+            `Jangan scroll dulu, lihat hasil ${product} pas baru dicoba.`,
+            `Tahu nggak kenapa ${product} selalu ada di tas aku?`
+          ],
+          'Benefit / Goals Hook': [
+            `Pengen ${ctx.goal}? Cukup andelin ${product} aja.`,
+            `Rutinitas auto sat-set sejak pakai ${product}.`
+          ],
+          'Kontroversial (Contrarian Hook)': [
+            `Nggak perlu yang mahal kalau ${product} udah bikin ${ctx.goal}.`,
+            `Nggak usah ribet banyak step kalau satu ${product} ini cukup.`
+          ],
+          'Storytelling / Drama': [
+            `Kemarin sempat panik takut ${ctx.pain}, untung bawa ${product}.`,
+            `Niatnya iseng coba ${product}, eh malah ditanyain temen.`
+          ],
+          'FOMO & Urgensi': [
+            `Mumpung ${product} masih ready, amankan sebelum kehabisan.`,
+            `Lagi rame banget ${product}, ternyata emang se-worth it itu.`
+          ],
+          'Komedi / Humor': [
+            `Niatnya scroll doang, eh tangan malah checkout ${product}.`,
+            `Dompet bilang stop, tapi ${product} nggak bisa dilewatin.`
+          ],
+          'Authority Hook': [
+            `Dari banyak yang aku coba, ${product} ini paling bikin betah.`,
+            `Jarang repurchase, tapi ${product} ini pengecualian.`
+          ]
+        };
 
-    document.getElementById('collabForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = document.getElementById('editId').value;
-      const postLinks = Array.from(document.querySelectorAll('.slot-link-input')).map((el) => el.value.trim());
-      const boostCodes = Array.from(document.querySelectorAll('.slot-boost-input')).map((el) => el.value.trim());
-      const postedCount = postLinks.filter((v) => v !== '').length;
-      const selectedPlatform = document.getElementById('formPlatformSelect').value;
-      const selectedMirror = document.getElementById('formMirroringSelect').value;
-      const obj = {
-        id: id || ('c_' + Date.now()),
-        productName: document.getElementById('formProductName').value.trim(),
-        collabType: document.getElementById('formCollabType').value,
-        sow: Math.max(1, Number(document.getElementById('formSow').value || 1)),
-        platforms: selectedPlatform ? [selectedPlatform] : [],
-        mirroring: (selectedMirror && selectedMirror !== 'Lainnya') ? [selectedMirror] : [],
-        mirroringOther: selectedMirror === 'Lainnya' ? document.getElementById('formMirroringOther').value.trim() : '',
-        amountDeal: Number(document.getElementById('formAmountDeal').value || 0),
-        paymentStatus: document.getElementById('formPaymentStatus').value,
-        arrivedDate: document.getElementById('formArrivedDate').value,
-        deadlineDate: document.getElementById('formDeadlineDate').value,
-        postLinks,
-        boostCodes,
-        postedCount,
-        reportUrl: postLinks.find((v) => v !== '') || '',
-        boostCode: boostCodes.find((v) => v !== '') || '',
-      };
-      if (id) {
-        const idx = collabs.findIndex((x) => x.id === id);
-        if (idx >= 0) collabs[idx] = obj;
-      } else {
-        collabs.unshift(obj);
-      }
-      saveJson(STORAGE_KEY, collabs);
-      populateMonthOptions();
-      renderAll();
-      closeModal('collabModal');
-      showToast('Kerjasama disimpan!');
-    });
+        const hooks = map[style] || map['Pertanyaan (Question Hook)'];
+        const hook = hooks[ideaVariantIdx % hooks.length];
 
-    // Ideas CRUD
-    document.getElementById('btnOpenAddIdea').addEventListener('click', () => {
-      document.getElementById('ideaForm').reset();
-      openModal('ideaModal');
-    });
-    document.getElementById('btnGenerateIdeaAi')?.addEventListener('click', async () => {
-      const product = document.getElementById('ideaProduct').value.trim();
-      const style = document.getElementById('ideaStyle').value;
-      const btn = document.getElementById('btnGenerateIdeaAi');
-      if (!product) {
-        showToast('Isi nama produk dulu ya!');
-        document.getElementById('ideaProduct').focus();
-        return;
-      }
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Sedang membuat ide...</span>';
-      try {
-        const res = await fetch('/api/generate-idea', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product, style })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'Gagal generate ide');
+        // Very short, punchy VO (2–3 sentences, ~20–35 words max) using extracted brief points
+        let vo;
+        if (briefPoints.length >= 2) {
+          const joined = briefPoints.slice(0, 3).join(', ');
+          vo = `${hook} Yang aku suka dari ${product}: ${joined}. Langsung cek di keranjang ya!`;
+        } else if (briefPoints.length === 1) {
+          vo = `${hook} ${product} ini juara karena ${briefPoints[0]}. Langsung cek di keranjang ya!`;
+        } else {
+          vo = `${hook} ${product} ini ${ctx.use} dan bikin ${ctx.goal}. Langsung cek di keranjang ya!`;
         }
-        document.getElementById('ideaHook').value = data.hook || '';
-        document.getElementById('ideaVo').value = data.vo || '';
-        document.getElementById('ideaTos').value = data.tos || '';
-        document.getElementById('ideaCaption').value = data.caption || '';
-        showToast('Ide konten berhasil dibuat Gemini! ✨');
-      } catch (err) {
-        showToast(err.message || 'Endpoint /api/generate-idea belum aktif');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    });
-    document.getElementById('ideaForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      contentIdeas.unshift({
-        id: 'i_' + Date.now(),
-        product: document.getElementById('ideaProduct').value.trim(),
-        style: document.getElementById('ideaStyle').value,
-        hook: document.getElementById('ideaHook').value.trim(),
-        vo: document.getElementById('ideaVo').value.trim(),
-        tos: document.getElementById('ideaTos').value.trim(),
-        caption: document.getElementById('ideaCaption').value.trim(),
-      });
-      saveJson(IDEAS_KEY, contentIdeas);
-      renderIdeas();
-      closeModal('ideaModal');
-      showToast('Ide konten disimpan!');
-    });
-    window.deleteIdea = function(id) {
-      contentIdeas = contentIdeas.filter((x) => x.id !== id);
-      saveJson(IDEAS_KEY, contentIdeas);
-      renderIdeas();
-    };
 
-    // Filter Pills & Month Change
-    document.querySelectorAll('.period-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.period-pill').forEach((b) => {
-          b.className = b.dataset.filter === activeFilter
-            ? 'period-pill px-3 py-1 rounded-full bg-ink text-white transition'
-            : 'period-pill px-3 py-1 rounded-full text-muted hover:text-ink transition';
-        });
+        // Teks on Screen uses extracted brief points directly when available
+        const tosLines = briefPoints.length
+          ? [`1. ${product}`, ...briefPoints.slice(0, 2).map((pt, i) => `${i + 2}. ${pt}`), `${Math.min(4, briefPoints.length + 2)}. Cek keranjang`]
+          : [`1. ${product}`, `2. Anti ${ctx.pain}`, `3. ${ctx.goal}`, `4. Cek keranjang`];
+        const tos = tosLines.join('\n');
+
+        const caption = `${hook}\n#${pTag} #${ctx.tag} #reviewjujur #rekomendasi`;
+
+        document.getElementById('ideaHook').value = hook;
+        document.getElementById('ideaVo').value = vo;
+        document.getElementById('ideaTos').value = tos;
+        document.getElementById('ideaCaption').value = caption;
+      }
+
+      ['ideaProduct', 'ideaStyle', 'ideaBriefText'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', generateInstantIdea);
+        el.addEventListener('change', generateInstantIdea);
+      });
+      document.getElementById('btnShuffleIdea').addEventListener('click', () => {
+        ideaVariantIdx++;
+        generateInstantIdea();
+        showToast('Variasi hook diacak');
+      });
+
+      // Brief Image Upload
+      document.getElementById('btnPickIdeaBriefImage').addEventListener('click', () => document.getElementById('ideaBriefImageInput').click());
+      document.getElementById('ideaBriefImageInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          currentBriefImage = r.result;
+          document.getElementById('ideaBriefImgPreview').src = currentBriefImage;
+          document.getElementById('ideaBriefImgWrap').classList.remove('hidden');
+          document.getElementById('ideaBriefImgWrap').classList.add('flex');
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById('btnRemoveIdeaBriefImage').addEventListener('click', () => {
+        currentBriefImage = '';
+        document.getElementById('ideaBriefImageInput').value = '';
+        document.getElementById('ideaBriefImgWrap').classList.add('hidden');
+        document.getElementById('ideaBriefImgWrap').classList.remove('flex');
+      });
+
+      // Collab Actions
+      function openAddCollab() {
+        document.getElementById('collabModalTitle').textContent = 'TAMBAH KERJASAMA';
+        document.getElementById('collabForm').reset();
+        document.getElementById('editId').value = '';
+        document.getElementById('formSow').value = 1;
+        document.getElementById('formCollabType').value = 'Paid';
+        document.getElementById('formDeadlineDate').value = new Date().toISOString().slice(0, 10);
+        elMirrorWrap.classList.add('hidden');
+        syncBarterLock();
+        buildPostSlots(1, [], []);
+        openModal('collabModal');
+      }
+
+      window.editCollab = function (id) {
+        const c = collabs.find((x) => x.id === id);
+        if (!c) return;
+        document.getElementById('collabModalTitle').textContent = 'EDIT KERJASAMA';
+        document.getElementById('editId').value = c.id;
+        document.getElementById('formProductName').value = c.productName || '';
+        document.getElementById('formCollabType').value = c.collabType || 'Paid';
+        document.getElementById('formSow').value = c.sow || 1;
+        document.getElementById('formPlatform').value = c.platform || '';
+        if (c.mirroringOther) {
+          elMirror.value = 'Lainnya';
+          document.getElementById('formMirroringOther').value = c.mirroringOther;
+          elMirrorWrap.classList.remove('hidden');
+        } else {
+          elMirror.value = c.mirroring || '';
+          elMirrorWrap.classList.add('hidden');
+        }
+        elAmountDeal.value = c.collabType === 'Barter' ? '' : (c.amountDeal || '');
+        document.getElementById('formPaymentStatus').value = c.paymentStatus || 'Pending';
+        document.getElementById('formArrivedDate').value = c.arrivedDate || '';
+        document.getElementById('formDeadlineDate').value = c.deadlineDate || '';
+        document.getElementById('formReportUrl').value = c.reportUrl || '';
+        syncBarterLock();
+        buildPostSlots(c.sow || 1, c.postLinks || [], c.boostCodes || []);
+        openModal('collabModal');
+      };
+
+      window.toggleLunas = function (id) {
+        const c = collabs.find((x) => x.id === id);
+        if (!c) return;
+        c.paymentStatus = c.paymentStatus === 'Lunas' ? 'Pending' : 'Lunas';
+        saveJson(STORAGE_KEY, collabs);
         renderAll();
-      });
-    });
-    document.getElementById('monthSelect').addEventListener('change', renderAll);
+      };
 
-    // Profile Modal
-    function hydrateProfile() {
-      const p = loadJson(PROFILE_KEY, {});
-      document.getElementById('profName').value = p.name || 'Fauza Tazkia';
-      document.getElementById('profEmail').value = p.email || '';
-      document.getElementById('profAddress').value = p.address || '';
-      document.getElementById('profTiktok').value = p.tiktok || '';
-      document.getElementById('profInstagram').value = p.instagram || '';
-      document.getElementById('profShopee').value = p.shopee || '';
-      document.getElementById('profThreads').value = p.threads || '';
-      const navImg = document.getElementById('navProfileAvatarImg');
-      const navInit = document.getElementById('navProfileAvatarInitial');
-      const pImg = document.getElementById('profilePreviewImg');
-      const pInit = document.getElementById('profilePreviewInitial');
-      if (p.avatar) {
-        navImg.src = p.avatar; navImg.classList.remove('hidden'); navInit.classList.add('hidden');
-        pImg.src = p.avatar; pImg.classList.remove('hidden'); pInit.classList.add('hidden');
-      } else {
-        navImg.classList.add('hidden'); navInit.classList.remove('hidden');
-        pImg.classList.add('hidden'); pInit.classList.remove('hidden');
-      }
-    }
-    document.getElementById('btnOpenProfileModal').addEventListener('click', () => {
-      hydrateProfile();
-      openModal('profileModal');
-    });
-    document.getElementById('btnPickAvatar').addEventListener('click', () => document.getElementById('profileAvatarInput').click());
-    document.getElementById('profileAvatarInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
+      window.deleteCollab = function (id) {
+        collabs = collabs.filter((x) => x.id !== id);
+        saveJson(STORAGE_KEY, collabs);
+        renderAll();
+        showToast('Kerjasama dihapus');
+      };
+
+      document.getElementById('collabForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editId').value;
+        const type = elCollabType.value;
+        const postLinks = Array.from(document.querySelectorAll('.slot-link-input')).map((el) => el.value.trim());
+        const boostCodes = Array.from(document.querySelectorAll('.slot-boost-input')).map((el) => el.value.trim());
+        const obj = {
+          id: id || ('c_' + Date.now()),
+          productName: document.getElementById('formProductName').value.trim(),
+          collabType: type,
+          sow: Math.max(1, Number(document.getElementById('formSow').value || 1)),
+          platform: document.getElementById('formPlatform').value,
+          mirroring: elMirror.value === 'Lainnya' ? '' : elMirror.value,
+          mirroringOther: elMirror.value === 'Lainnya' ? document.getElementById('formMirroringOther').value.trim() : '',
+          amountDeal: type === 'Barter' ? 0 : Number(String(elAmountDeal.value).replace(/[^0-9]/g, '') || 0),
+          paymentStatus: document.getElementById('formPaymentStatus').value,
+          arrivedDate: document.getElementById('formArrivedDate').value,
+          deadlineDate: document.getElementById('formDeadlineDate').value,
+          reportUrl: document.getElementById('formReportUrl').value.trim(),
+          postLinks,
+          boostCodes
+        };
+        if (id) {
+          const idx = collabs.findIndex((x) => x.id === id);
+          if (idx >= 0) collabs[idx] = obj;
+        } else {
+          collabs.unshift(obj);
+        }
+        saveJson(STORAGE_KEY, collabs);
+        populateMonths();
+        renderAll();
+        closeModal('collabModal');
+        showToast('Kerjasama disimpan!');
+      });
+
+      // Ideas Modal
+      document.getElementById('btnOpenAddIdea').addEventListener('click', () => {
+        document.getElementById('ideaForm').reset();
+        currentBriefImage = '';
+        document.getElementById('ideaBriefImgWrap').classList.add('hidden');
+        const sel = document.getElementById('ideaCollabSelect');
+        const seen = new Set();
+        const opts = ['<option value="">— Pilih dari Daftar Kerjasama —</option>'];
+        collabs.forEach((c) => {
+          const n = (c.productName || '').trim();
+          if (n && !seen.has(n.toLowerCase())) {
+            seen.add(n.toLowerCase());
+            opts.push(`<option value="${esc(n)}">${esc(n)}</option>`);
+          }
+        });
+        opts.push('<option value="__manual__">Produk Baru (Ketik Manual)</option>');
+        sel.innerHTML = opts.join('');
+        ideaVariantIdx = 0;
+        generateInstantIdea();
+        openModal('ideaModal');
+      });
+
+      document.getElementById('ideaCollabSelect').addEventListener('change', (e) => {
+        const inp = document.getElementById('ideaProduct');
+        if (e.target.value === '__manual__') { inp.value = ''; inp.focus(); }
+        else if (e.target.value) inp.value = e.target.value;
+        generateInstantIdea();
+      });
+
+      document.getElementById('ideaForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        contentIdeas.unshift({
+          id: 'i_' + Date.now(),
+          product: document.getElementById('ideaProduct').value.trim(),
+          style: document.getElementById('ideaStyle').value,
+          briefText: document.getElementById('ideaBriefText').value.trim(),
+          briefLink: document.getElementById('ideaBriefLink').value.trim(),
+          briefImage: currentBriefImage,
+          hook: document.getElementById('ideaHook').value.trim(),
+          vo: document.getElementById('ideaVo').value.trim(),
+          tos: document.getElementById('ideaTos').value.trim(),
+          caption: document.getElementById('ideaCaption').value.trim()
+        });
+        saveJson(IDEAS_KEY, contentIdeas);
+        renderIdeas();
+        closeModal('ideaModal');
+        showToast('Ide konten disimpan!');
+      });
+
+      window.deleteIdea = function (id) {
+        contentIdeas = contentIdeas.filter((x) => x.id !== id);
+        saveJson(IDEAS_KEY, contentIdeas);
+        renderIdeas();
+      };
+
+      // Profile & Backup
+      function hydrateProfile() {
         const p = loadJson(PROFILE_KEY, {});
-        p.avatar = r.result;
-        saveJson(PROFILE_KEY, p);
+        document.getElementById('headerCreatorName').textContent = p.name || 'Fauza Tazkia';
+        document.getElementById('headerTagline').textContent = p.tagline || 'Beauty & Lifestyle Creator';
+        document.getElementById('profName').value = p.name || 'Fauza Tazkia';
+        document.getElementById('profTagline').value = p.tagline || 'Beauty & Lifestyle Creator';
+        document.getElementById('profEmail').value = p.email || 'fauzatazkia15@gmail.com';
+        document.getElementById('profTiktok').value = p.tiktok || '@tazkiafauza';
+        document.getElementById('profInstagram').value = p.instagram || '@tazkiafauza';
+        document.getElementById('profShopee').value = p.shopee || 'rumahlemon';
+        document.getElementById('profThreads').value = p.threads || '@tazkiafauza';
+      }
+      document.getElementById('btnOpenProfile').addEventListener('click', () => { hydrateProfile(); openModal('profileModal'); });
+      document.getElementById('btnSaveProfile').addEventListener('click', () => {
+        saveJson(PROFILE_KEY, {
+          name: document.getElementById('profName').value.trim(),
+          tagline: document.getElementById('profTagline').value.trim(),
+          email: document.getElementById('profEmail').value.trim(),
+          tiktok: document.getElementById('profTiktok').value.trim(),
+          instagram: document.getElementById('profInstagram').value.trim(),
+          shopee: document.getElementById('profShopee').value.trim(),
+          threads: document.getElementById('profThreads').value.trim()
+        });
         hydrateProfile();
-      };
-      r.readAsDataURL(file);
-    });
-    document.getElementById('btnRemoveAvatar').addEventListener('click', () => {
-      const p = loadJson(PROFILE_KEY, {});
-      delete p.avatar;
-      saveJson(PROFILE_KEY, p);
-      hydrateProfile();
-    });
-    document.getElementById('btnSaveProfile').addEventListener('click', () => {
-      const p = loadJson(PROFILE_KEY, {});
-      Object.assign(p, {
-        name: document.getElementById('profName').value.trim(),
-        email: document.getElementById('profEmail').value.trim(),
-        address: document.getElementById('profAddress').value.trim(),
-        tiktok: document.getElementById('profTiktok').value.trim(),
-        instagram: document.getElementById('profInstagram').value.trim(),
-        shopee: document.getElementById('profShopee').value.trim(),
-        threads: document.getElementById('profThreads').value.trim(),
+        closeModal('profileModal');
+        showToast('Profil disimpan!');
       });
-      saveJson(PROFILE_KEY, p);
-      showToast('Profil disimpan!');
-      closeModal('profileModal');
-    });
 
-    // Backup & Restore JSON
-    document.getElementById('btnBackupJson').addEventListener('click', () => {
-      const payload = {
-        collabs,
-        contentIdeas,
-        profile: loadJson(PROFILE_KEY, {}),
-        rcServices,
-        theme: localStorage.getItem(THEME_KEY) || 'espresso',
-        title: localStorage.getItem(TITLE_KEY) || 'Fauza Tazkia',
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `fauza-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup .json diunduh!');
-    });
-    document.getElementById('btnRestoreJson').addEventListener('click', () => document.getElementById('restoreFileInput').click());
-    document.getElementById('restoreFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          if (Array.isArray(data.collabs)) { collabs = data.collabs; saveJson(STORAGE_KEY, collabs); }
-          if (Array.isArray(data.contentIdeas)) { contentIdeas = data.contentIdeas; saveJson(IDEAS_KEY, contentIdeas); }
-          if (data.profile) saveJson(PROFILE_KEY, data.profile);
-          if (Array.isArray(data.rcServices)) { rcServices = data.rcServices; saveJson(RC_KEY, rcServices); }
-          if (data.theme) applyTheme(data.theme);
-          populateMonthOptions();
-          hydrateProfile();
-          renderAll();
-          showToast('Data berhasil dipulihkan!');
-        } catch (err) {
-          showToast('File backup tidak valid');
-        }
-      };
-      r.readAsText(file);
-    });
-
-    // Rate Card Studio
-    const RC_HIDDEN_SOCIALS_KEY = 'fauza_tracker_rc_hidden_socials_v2';
-    let rcHiddenSocials = loadJson(RC_HIDDEN_SOCIALS_KEY, []);
-
-    function applyRcSocialVisibility() {
-      document.querySelectorAll('.rc-social-pill').forEach((pill) => {
-        const key = pill.dataset.rcSocial;
-        pill.classList.toggle('hidden', rcHiddenSocials.includes(key));
+      document.getElementById('btnBackupJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ collabs, contentIdeas, rcServices, profile: loadJson(PROFILE_KEY, {}) }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `fauza-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup diunduh!');
       });
-      const resetBtn = document.getElementById('btnResetRcSocials');
-      if (resetBtn) resetBtn.classList.toggle('hidden', rcHiddenSocials.length === 0);
-    }
-
-    document.querySelectorAll('[data-rc-hide]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.rcHide;
-        if (!rcHiddenSocials.includes(key)) {
-          rcHiddenSocials.push(key);
-          saveJson(RC_HIDDEN_SOCIALS_KEY, rcHiddenSocials);
-          applyRcSocialVisibility();
-        }
+      document.getElementById('btnRestoreJson').addEventListener('click', () => document.getElementById('restoreFileInput').click());
+      document.getElementById('restoreFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(r.result);
+            if (Array.isArray(d.collabs)) { collabs = d.collabs; saveJson(STORAGE_KEY, collabs); }
+            if (Array.isArray(d.contentIdeas)) { contentIdeas = d.contentIdeas; saveJson(IDEAS_KEY, contentIdeas); }
+            if (Array.isArray(d.rcServices)) { rcServices = d.rcServices; saveJson(RC_KEY, rcServices); }
+            if (d.profile) saveJson(PROFILE_KEY, d.profile);
+            populateMonths(); hydrateProfile(); renderAll();
+            showToast('Data berhasil dipulihkan!');
+          } catch (err) {
+            showToast('File backup tidak valid');
+          }
+        };
+        r.readAsText(file);
       });
-    });
 
-    document.getElementById('btnResetRcSocials')?.addEventListener('click', () => {
-      rcHiddenSocials = [];
-      saveJson(RC_HIDDEN_SOCIALS_KEY, rcHiddenSocials);
-      applyRcSocialVisibility();
-    });
-
-    function renderRcServices() {
-      const list = document.getElementById('rcServicesList');
-      list.innerHTML = rcServices.map((s, idx) => `
-        <div class="flex items-center gap-2 border-b border-line pb-1.5">
-          <input type="text" value="${esc(s.name)}" data-rc-idx="${idx}" data-rc-field="name" class="flex-1 bg-transparent font-medium outline-none">
-          <input type="text" value="${esc(s.price)}" data-rc-idx="${idx}" data-rc-field="price" class="w-16 text-right bg-petal/50 rounded-full px-2 py-0.5 font-bold outline-none">
-          <button type="button" onclick="removeRcService(${idx})" class="text-muted hover:text-rose-600 text-[11px]">✕</button>
-        </div>
-      `).join('');
-      list.querySelectorAll('input').forEach((inp) => {
-        inp.addEventListener('change', () => {
-          rcServices[Number(inp.dataset.rcIdx)][inp.dataset.rcField] = inp.value;
-          saveJson(RC_KEY, rcServices);
+      // Rate Card Studio
+      function applyRcSocialVis() {
+        document.querySelectorAll('.rc-social-pill').forEach((p) => {
+          p.classList.toggle('hidden', rcHiddenSocials.includes(p.dataset.rcSocial));
+        });
+        document.getElementById('btnResetRcSocials').classList.toggle('hidden', rcHiddenSocials.length === 0);
+      }
+      document.querySelectorAll('[data-rc-hide]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.rcHide;
+          if (!rcHiddenSocials.includes(k)) { rcHiddenSocials.push(k); saveJson(RC_HIDDEN_KEY, rcHiddenSocials); applyRcSocialVis(); }
         });
       });
-    }
-    window.removeRcService = function(idx) {
-      rcServices.splice(idx, 1);
-      saveJson(RC_KEY, rcServices);
-      renderRcServices();
-    };
-    document.getElementById('btnAddRcService').addEventListener('click', () => {
-      rcServices.push({ name: 'Layanan Baru', price: '0k' });
-      saveJson(RC_KEY, rcServices);
-      renderRcServices();
-    });
-    function openRateCard() {
-      const p = loadJson(PROFILE_KEY, {});
-      if (p.name) document.getElementById('rcCreatorName').textContent = p.name.toUpperCase();
-      if (p.tiktok) document.getElementById('rcTiktok').textContent = p.tiktok;
-      if (p.instagram) document.getElementById('rcInstagram').textContent = p.instagram;
-      if (p.shopee) document.getElementById('rcShopee').textContent = p.shopee;
-      if (p.threads) document.getElementById('rcThreads').textContent = p.threads;
-      if (p.email) document.getElementById('rcEmail').textContent = p.email;
-      renderRcServices();
-      applyRcSocialVisibility();
-      openModal('rateCardModal');
-    }
-    document.getElementById('btnOpenRateCardNav').addEventListener('click', openRateCard);
-    document.getElementById('btnOpenRateCardFromProf').addEventListener('click', () => {
-      closeModal('profileModal');
-      openRateCard();
-    });
-    document.getElementById('btnDownloadRateCardPdf').addEventListener('click', () => {
-      const el = document.getElementById('rateCardPrintArea');
-      if (window.html2pdf) {
-        const addBtn = document.getElementById('btnAddRcService');
-        const delBtns = el.querySelectorAll('button[onclick^="removeRcService"]');
-        const hideSocialBtns = el.querySelectorAll('.rc-hide-social');
-        const resetSocialBtn = document.getElementById('btnResetRcSocials');
-        if (addBtn) addBtn.style.display = 'none';
-        if (resetSocialBtn) resetSocialBtn.style.display = 'none';
-        delBtns.forEach((b) => { b.style.display = 'none'; });
-        hideSocialBtns.forEach((b) => { b.style.display = 'none'; });
+      document.getElementById('btnResetRcSocials').addEventListener('click', () => {
+        rcHiddenSocials = []; saveJson(RC_HIDDEN_KEY, rcHiddenSocials); applyRcSocialVis();
+      });
 
-        html2pdf()
+      function renderRcServices() {
+        const list = document.getElementById('rcServicesList');
+        list.innerHTML = rcServices.map((s, idx) => `
+          <div class="flex items-center gap-2 border-b border-line pb-1">
+            <input type="text" value="${esc(s.name)}" data-i="${idx}" data-f="name" class="flex-1 bg-transparent font-medium outline-none">
+            <input type="text" value="${esc(s.price)}" data-i="${idx}" data-f="price" class="w-14 text-right bg-petal/50 rounded-full px-2 py-0.5 font-bold outline-none">
+            <button type="button" onclick="removeRcService(${idx})" class="rc-del-btn text-muted hover:text-rose-600 text-[11px]">✕</button>
+          </div>
+        `).join('');
+        list.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => { rcServices[Number(inp.dataset.i)][inp.dataset.f] = inp.value; saveJson(RC_KEY, rcServices); });
+        });
+      }
+      window.removeRcService = function (idx) { rcServices.splice(idx, 1); saveJson(RC_KEY, rcServices); renderRcServices(); };
+      document.getElementById('btnAddRcService').addEventListener('click', () => { rcServices.push({ name: 'Layanan Baru', price: '0k' }); saveJson(RC_KEY, rcServices); renderRcServices(); });
+
+      function openRateCard() {
+        const p = loadJson(PROFILE_KEY, {});
+        if (p.name) document.getElementById('rcCreatorName').textContent = p.name.toUpperCase();
+        if (p.tiktok) document.getElementById('rcTiktok').textContent = p.tiktok;
+        if (p.instagram) document.getElementById('rcInstagram').textContent = p.instagram;
+        if (p.shopee) document.getElementById('rcShopee').textContent = p.shopee;
+        if (p.threads) document.getElementById('rcThreads').textContent = p.threads;
+        if (p.email) document.getElementById('rcEmail').textContent = p.email;
+        renderRcServices();
+        applyRcSocialVis();
+        openModal('rateCardModal');
+      }
+      document.getElementById('btnOpenRateCardTop').addEventListener('click', openRateCard);
+
+      document.getElementById('btnDownloadRateCardPdf').addEventListener('click', () => {
+        const el = document.getElementById('rateCardPrintArea');
+        if (!window.html2pdf) { window.print(); return; }
+        const hideList = el.querySelectorAll('#btnAddRcService, .rc-del-btn, .rc-hide-social, #btnResetRcSocials');
+        hideList.forEach((n) => { n.style.display = 'none'; });
+        window.html2pdf()
           .from(el)
           .set({
             filename: 'Rate-Card-Fauza-Tazkia.pdf',
@@ -1491,55 +1441,46 @@
           })
           .save()
           .finally(() => {
-            if (addBtn) addBtn.style.display = '';
-            if (resetSocialBtn) resetSocialBtn.style.display = '';
-            delBtns.forEach((b) => { b.style.display = ''; });
-            hideSocialBtns.forEach((b) => { b.style.display = ''; });
+            hideList.forEach((n) => { n.style.display = ''; });
+            applyRcSocialVis();
           });
-      } else {
-        showToast('Library PDF belum siap');
-      }
-    });
-
-    // Export CSV
-    document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const header = ['Produk', 'Tipe', 'Platform', 'Mirroring', 'Deal', 'Status Bayar', 'Deadline', 'Posted', 'SOW'];
-      const rows = collabs.map((c) => [
-        c.productName, c.collabType, (c.platforms || []).join('|'), (c.mirroring || []).join('|'),
-        c.amountDeal || 0, c.paymentStatus, c.deadlineDate, c.postedCount || 0, c.sow || 1
-      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      const csv = [header.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'fauza-content-tracker.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    // Bottom Navigation Bar
-    document.querySelectorAll('[data-bnav]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.bnav;
-        if (target === 'add') { openAddCollabModal(); return; }
-        document.querySelectorAll('.bnav-btn').forEach((b) => {
-          b.className = 'bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-muted hover:text-ink transition';
-        });
-        btn.className = 'bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-ink bg-canvas transition';
-        if (target === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
-        else if (target === 'table') document.getElementById('collabTableSection')?.scrollIntoView({ behavior: 'smooth' });
-        else if (target === 'ideas') document.getElementById('contentIdeasSection')?.scrollIntoView({ behavior: 'smooth' });
-        else if (target === 'invoice') openRateCard();
       });
-    });
 
-    // Initialize
-    applyTheme(localStorage.getItem(THEME_KEY) || 'espresso');
-    hydrateMascot();
-    hydrateProfile();
-    populateMonthOptions();
-    renderAll();
+      // Filters & Bottom Nav
+      document.querySelectorAll('.period-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.period-pill').forEach((b) => {
+            b.className = b.dataset.filter === activeFilter
+              ? 'period-pill px-3 py-1 rounded-full bg-ink text-white transition'
+              : 'period-pill px-3 py-1 rounded-full text-muted hover:text-ink transition';
+          });
+          renderAll();
+        });
+      });
+      document.getElementById('monthSelect').addEventListener('change', renderAll);
+
+      document.querySelectorAll('[data-bnav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.bnav;
+          if (t === 'add') { openAddCollab(); return; }
+          document.querySelectorAll('.bnav-btn').forEach((b) => {
+            b.className = 'bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-muted hover:text-ink transition';
+          });
+          btn.className = 'bnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-ink bg-canvas transition';
+          if (t === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+          else if (t === 'table') document.getElementById('collabTableSection').scrollIntoView({ behavior: 'smooth' });
+          else if (t === 'ideas') document.getElementById('contentIdeasSection').scrollIntoView({ behavior: 'smooth' });
+          else if (t === 'invoice') openRateCard();
+        });
+      });
+
+      // Boot
+      applyTheme(localStorage.getItem(THEME_KEY) || 'espresso');
+      hydrateProfile();
+      populateMonths();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
